@@ -149,6 +149,194 @@
             transform: translateY(-1px);
             box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
         }
+    
+        /* ==========================================================================
+           CYBER-SQUIRREL TECH INTERACTIVE WEBSITE ASSISTANT (6 DYNAMIC POSES)
+           ========================================================================== */
+        #cyberSquirrelAssistant {
+            position: fixed;
+            bottom: 85px;
+            left: 14px;
+            z-index: 9999;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (min-width: 769px) {
+            #cyberSquirrelAssistant {
+                top: 0;
+                left: 0;
+                bottom: auto;
+                right: auto;
+                will-change: transform;
+            }
+        }
+
+        .squirrel-assistant-inner {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            width: 145px;
+        }
+
+        /* Speech Bubble attached above cyber squirrel */
+        .squirrel-speech-bubble {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid #0EA5E9;
+            padding: 0.42rem 0.95rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 25px -5px rgba(10, 37, 64, 0.15), 0 0 16px rgba(14, 165, 233, 0.25);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #0A2540;
+            margin-bottom: -6px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            animation: squirrelBubbleHover 3s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto; /* Clickable */
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .squirrel-speech-bubble:hover {
+            transform: scale(1.06);
+            border-color: #F97316;
+            color: #EA580C;
+            box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.25), 0 0 20px rgba(249, 115, 22, 0.35);
+        }
+
+        .squirrel-speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            margin-left: -4px;
+            width: 9px;
+            height: 9px;
+            background: #FFFFFF;
+            border-right: 1.5px solid #0EA5E9;
+            border-bottom: 1.5px solid #0EA5E9;
+            transform: rotate(45deg);
+        }
+
+        /* Squirrel Mascot Frame */
+        .squirrel-mascot-frame {
+            position: relative;
+            width: 145px;
+            height: 145px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        /* 3D Cyber Squirrel Cutout Avatar */
+        .squirrel-avatar-img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 14px 24px rgba(10, 37, 64, 0.28)) drop-shadow(0 0 14px rgba(14, 165, 233, 0.35));
+            animation: squirrelGentleHover 4s ease-in-out infinite;
+            transform-origin: center;
+            transition: transform 0.25s ease, opacity 0.2s ease;
+        }
+
+        /* Subtle Cyber Data Aura */
+        .squirrel-cyber-glow {
+            position: absolute;
+            inset: 15px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.35) 0%, rgba(249, 115, 22, 0.15) 50%, transparent 72%);
+            filter: blur(12px);
+            z-index: 2;
+            pointer-events: none;
+            animation: cyberAuraPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes cyberAuraPulse {
+            0% { transform: scale(0.85); opacity: 0.5; }
+            100% { transform: scale(1.15); opacity: 0.85; }
+        }
+
+        @keyframes squirrelGentleHover {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(1.8deg);
+            }
+        }
+
+        @keyframes squirrelBubbleHover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Mobile Sizing & Responsive Rules - Docked Safely to avoid WhatsApp overlap */
+        @media (max-width: 768px) {
+            #cyberSquirrelAssistant {
+                position: fixed !important;
+                top: auto !important;
+                bottom: 85px !important;
+                left: 14px !important;
+                right: auto !important;
+                transform: none !important;
+                z-index: 9999 !important;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: none !important;
+            }
+
+            .squirrel-assistant-inner,
+            .squirrel-mascot-frame,
+            .squirrel-avatar-img {
+                width: 82px !important;
+                height: 82px !important;
+                max-width: 82px !important;
+                max-height: 82px !important;
+            }
+
+            .squirrel-speech-bubble {
+                font-size: 0.68rem !important;
+                padding: 0.25rem 0.65rem !important;
+                margin-bottom: -4px !important;
+                pointer-events: auto !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        @media (max-width: 420px) {
+            #cyberSquirrelAssistant {
+                bottom: 78px !important;
+                left: 8px !important;
+            }
+            .squirrel-assistant-inner,
+            .squirrel-mascot-frame,
+            .squirrel-avatar-img {
+                width: 72px !important;
+                height: 72px !important;
+                max-width: 72px !important;
+                max-height: 72px !important;
+            }
+        }
+
     </style>
 </head>
 <body class="font-sans text-slate-800 bg-white antialiased selection:bg-sky-100 selection:text-sky-800 min-h-screen flex flex-col">
@@ -183,6 +371,10 @@
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold font-display">
                         <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
                         <span>PEP Industry Internship 2026 Batch Open &bull; Baner, Pune</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold font-display ml-2">
+                        <img src="assets/pose2_waving.png" alt="Cyber-Squirrel" class="w-5 h-5 object-contain">
+                        <span>Cyber-Squirrel Tech Assistant Active</span>
                     </div>
                     
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-navy-900 tracking-tight leading-[1.15] font-display">
@@ -1475,6 +1667,215 @@
         window.addEventListener('hashchange', handleHashRouting);
     });
 </script>
+
+    <!-- =================================================================== -->
+    <!-- CYBER-SQUIRREL TECH INTERACTIVE WEBSITE ASSISTANT (6 DYNAMIC POSES) -->
+    <!-- =================================================================== -->
+    <div id="cyberSquirrelAssistant" role="complementary" aria-label="Knowletive Cyber-Squirrel Tech Assistant">
+        <div class="squirrel-assistant-inner">
+            <!-- Speech Bubble (Clickable -> Scrolls to Lead Form) -->
+            <div class="squirrel-speech-bubble" id="squirrelSpeechBubble" role="button" aria-label="Book Demo Class with Senior Mentor" title="Click to book free demo class">
+                <span id="squirrelSpeechText">Ready to Code? ⚡</span>
+            </div>
+
+            <!-- Mascot Frame with Dynamic Sprite Avatar -->
+            <div class="squirrel-mascot-frame" id="squirrelMascotFrame" role="button" aria-label="Switch Pose / Go to Form" title="Knowletive Cyber-Squirrel Assistant - Click to apply!">
+                <div class="squirrel-cyber-glow" aria-hidden="true"></div>
+                <img id="squirrelSpriteImg" src="assets/pose2_waving.png" alt="Knowletive Cyber-Squirrel IT Assistant" class="squirrel-avatar-img" width="324" height="241" decoding="async">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =================================================================== -->
+    <!-- CYBER-SQUIRREL INTERACTIVE ASSISTANT CONTROLLER SCRIPT              -->
+    <!-- =================================================================== -->
+    <script>
+        (function () {
+            // 6 Dynamic Action Poses & Contextual Prompts
+            const SQUIRREL_POSES = {
+                gliding: {
+                    src: 'assets/pose1_gliding.png',
+                    msg: 'Gliding through tech tracks! ⚡'
+                },
+                waving: {
+                    src: 'assets/pose2_waving.png',
+                    msg: 'Ready to Code? 🚀'
+                },
+                reading: {
+                    src: 'assets/pose3_reading.png',
+                    msg: 'Java, MERN & AI/ML Tracks 💻'
+                },
+                descent: {
+                    src: 'assets/pose4_descent.png',
+                    msg: 'Build 4+ Live Production Apps! 🛠️'
+                },
+                hovering: {
+                    src: 'assets/pose5_hovering.png',
+                    msg: 'Got questions? Ask a Mentor! 💡'
+                },
+                swirling: {
+                    src: 'assets/pose6_swirling.png',
+                    msg: 'Book Your Free Demo Class! 🎯'
+                }
+            };
+
+            const poseKeys = Object.keys(SQUIRREL_POSES);
+            let currentPoseKey = 'waving';
+            let isUserScrolling = false;
+            let scrollTimer = null;
+
+            const assistant = document.getElementById('cyberSquirrelAssistant');
+            const speechBubble = document.getElementById('squirrelSpeechBubble');
+            const speechText = document.getElementById('squirrelSpeechText');
+            const mascotFrame = document.getElementById('squirrelMascotFrame');
+            const spriteImg = document.getElementById('squirrelSpriteImg');
+
+            if (!assistant || !spriteImg) return;
+
+            // Preload all 6 poses in memory for instantaneous switching
+            poseKeys.forEach(k => {
+                const img = new Image();
+                img.src = SQUIRREL_POSES[k].src;
+            });
+
+            // Set Pose helper
+            function setSquirrelPose(poseKey, customMsg) {
+                if (!SQUIRREL_POSES[poseKey]) return;
+                currentPoseKey = poseKey;
+                const pose = SQUIRREL_POSES[poseKey];
+                if (spriteImg.src !== pose.src && !spriteImg.src.endsWith(pose.src)) {
+                    spriteImg.src = pose.src;
+                }
+                if (speechText) {
+                    speechText.textContent = customMsg || pose.msg;
+                }
+            }
+
+            // Click navigates smoothly to lead form with playful spin
+            function triggerActionToForm(e) {
+                if (e) e.stopPropagation();
+                if (spriteImg) {
+                    spriteImg.style.transform = 'scale(1.15) rotate(360deg)';
+                    setTimeout(() => {
+                        spriteImg.style.transform = '';
+                    }, 400);
+                }
+                setSquirrelPose('swirling', 'Taking you to demo form! 🎯');
+                const formSec = document.getElementById('sec-lead-form');
+                if (formSec) {
+                    formSec.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            speechBubble?.addEventListener('click', triggerActionToForm);
+            mascotFrame?.addEventListener('click', triggerActionToForm);
+
+            // Responsive & Mobile Touch Detection
+            const isMobile = () => window.innerWidth <= 768;
+
+            if (isMobile()) {
+                assistant.style.transform = 'none';
+            }
+
+            // Section-Aware Pose Triggering on Scroll
+            function updatePoseOnScroll() {
+                const scrollY = window.scrollY;
+
+                // Check sections in view
+                const coursesSec = document.getElementById('sec-solution');
+                const projectsSec = document.getElementById('sec-included') || document.getElementById('sec-how-it-works');
+                const faqSec = document.getElementById('sec-faq') || document.getElementById('sec-pricing');
+                const formSec = document.getElementById('sec-lead-form');
+
+                const getSecTop = el => el ? el.getBoundingClientRect().top : 9999;
+
+                if (formSec && getSecTop(formSec) < window.innerHeight * 0.75) {
+                    setSquirrelPose('swirling', 'Book Your Free Demo Class! 🎯');
+                } else if (faqSec && getSecTop(faqSec) < window.innerHeight * 0.7) {
+                    setSquirrelPose('hovering', 'Got Questions? Ask Mentor! 💡');
+                } else if (projectsSec && getSecTop(projectsSec) < window.innerHeight * 0.7) {
+                    setSquirrelPose('descent', 'Build 4+ Live Industrial Apps! 🛠️');
+                } else if (coursesSec && getSecTop(coursesSec) < window.innerHeight * 0.7) {
+                    setSquirrelPose('reading', 'Full Stack, MERN, Data Science 💻');
+                } else if (scrollY > 150) {
+                    setSquirrelPose('gliding', 'Gliding through tech tracks! ⚡');
+                } else {
+                    setSquirrelPose('waving', 'Ready to Code? 🚀');
+                }
+            }
+
+            window.addEventListener('scroll', function () {
+                isUserScrolling = true;
+                clearTimeout(scrollTimer);
+                updatePoseOnScroll();
+                scrollTimer = setTimeout(() => {
+                    isUserScrolling = false;
+                }, 180);
+            }, { passive: true });
+
+            // Desktop Smooth 60FPS Cursor Following (Lerp Easing)
+            const getMascotWidth = () => isMobile() ? 82 : 145;
+            const getMascotHeight = () => isMobile() ? 82 : 145;
+
+            let targetX = Math.max(15, window.innerWidth - getMascotWidth() - 35);
+            let targetY = Math.max(15, window.innerHeight - getMascotHeight() - 110);
+            let currentX = targetX;
+            let currentY = targetY;
+            let currentTilt = 0;
+            let hasMouseMoved = false;
+
+            window.addEventListener('mousemove', function (e) {
+                if (isMobile()) return;
+                hasMouseMoved = true;
+                const mWidth = getMascotWidth();
+                const mHeight = getMascotHeight();
+                const tx = e.clientX + 35;
+                const ty = e.clientY + 35;
+
+                const maxX = window.innerWidth - mWidth - 15;
+                const maxY = window.innerHeight - mHeight - 20;
+                targetX = Math.max(15, Math.min(maxX, tx));
+                targetY = Math.max(15, Math.min(maxY, ty));
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                if (isMobile()) {
+                    assistant.style.transform = 'none';
+                    return;
+                }
+                const mWidth = getMascotWidth();
+                const mHeight = getMascotHeight();
+                if (!hasMouseMoved) {
+                    targetX = Math.max(15, window.innerWidth - mWidth - 35);
+                    targetY = Math.max(15, window.innerHeight - mHeight - 110);
+                }
+            }, { passive: true });
+
+            // 60FPS Animation Loop
+            const LERP_SMOOTHNESS = 0.07;
+            function animateSquirrel() {
+                if (!isMobile()) {
+                    const dx = targetX - currentX;
+                    const dy = targetY - currentY;
+
+                    currentX += dx * LERP_SMOOTHNESS;
+                    currentY += dy * LERP_SMOOTHNESS;
+
+                    const targetTilt = Math.max(-14, Math.min(14, dx * 0.12));
+                    currentTilt += (targetTilt - currentTilt) * 0.1;
+
+                    assistant.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) rotate(${currentTilt.toFixed(2)}deg)`;
+                }
+                requestAnimationFrame(animateSquirrel);
+            }
+            requestAnimationFrame(animateSquirrel);
+
+            // Initial pose sync
+            updatePoseOnScroll();
+        })();
+    </script>
+
 </body>
 </html>
 
