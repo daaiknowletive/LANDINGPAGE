@@ -846,6 +846,602 @@
                 color: #FFFFFF;
             }
         }
+    
+        /* ==========================================================================
+           3D WINDING ROAD INFOGRAPHIC - CAREER JOURNEY SECTION
+           Inspired by 3D Isometric Pathway Infographic
+           ========================================================================== */
+
+        #sec-included {
+            background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 50%, #F8FAFC 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 5.5rem 0 6.5rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Ambient background lighting */
+        .journey-ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(130px);
+            pointer-events: none;
+            opacity: 0.35;
+            z-index: 0;
+        }
+        .glow-1 { top: 5%; right: -120px; background: #DBEAFE; }
+        .glow-2 { top: 40%; left: -160px; background: #EDE9FE; }
+        .glow-3 { bottom: 10%; right: -120px; background: #FFEDD5; }
+
+        /* View Mode Switcher Controls */
+        .journey-mode-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: #FFFFFF;
+            padding: 0.35rem;
+            border-radius: 9999px;
+            border: 1.5px solid #E2E8F0;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            margin-top: 1.75rem;
+            gap: 0.35rem;
+        }
+
+        .journey-mode-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #64748B;
+            transition: all 0.25s ease;
+        }
+
+        .journey-mode-btn:hover {
+            color: var(--navy);
+        }
+
+        .journey-mode-btn.active {
+            background: var(--navy);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+        }
+
+        /* Roadmap Canvas Wrapper */
+        .journey-roadmap-canvas {
+            position: relative;
+            max-width: 1050px;
+            margin: 3.5rem auto 0;
+            z-index: 1;
+        }
+
+        /* Continuous SVG Winding Road */
+        .journey-winding-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+            transition: transform 0.5s ease;
+        }
+
+        .journey-roadmap-canvas.ascending-order .journey-winding-svg {
+            transform: scaleY(-1);
+            transform-origin: center;
+        }
+
+        /* Stages Container */
+        .journey-stages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 5.5rem;
+            position: relative;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+
+        .journey-stages-container.ascending-order {
+            flex-direction: column-reverse;
+        }
+
+        /* Individual Stage Row */
+        .journey-stage-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            min-height: 290px;
+        }
+
+        /* Left-Right Alternation */
+        .journey-stage-row.align-card-left {
+            flex-direction: row;
+        }
+
+        .journey-stage-row.align-card-right {
+            flex-direction: row-reverse;
+        }
+
+        /* Card Column */
+        .stage-card-wrapper {
+            width: 48%;
+            max-width: 480px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* 3D Platform Column */
+        .stage-podium-wrapper {
+            width: 48%;
+            max-width: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Dotted Connector Line */
+        .stage-dotted-connector {
+            position: absolute;
+            top: 50%;
+            height: 2px;
+            border-top: 2.5px dashed #CBD5E1;
+            z-index: 2;
+            pointer-events: none;
+            transform: translateY(-50%);
+        }
+
+        .align-card-left .stage-dotted-connector {
+            left: 46%;
+            width: 14%;
+        }
+
+        .align-card-right .stage-dotted-connector {
+            right: 46%;
+            width: 14%;
+        }
+
+        /* Glowing Pin on Platform Edge */
+        .connector-orb-pin {
+            position: absolute;
+            top: -6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #FFFFFF, 0 3px 8px rgba(0, 0, 0, 0.18);
+            animation: pinPulse 2.5s infinite ease-in-out;
+        }
+
+        .align-card-left .connector-orb-pin { right: -7px; }
+        .align-card-right .connector-orb-pin { left: -7px; }
+
+        .pin-blue { background: #3B82F6; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(59, 130, 246, 0.6); }
+        .pin-teal { background: #0D9488; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(13, 148, 136, 0.6); }
+        .pin-purple { background: #7C3AED; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(124, 58, 237, 0.6); }
+        .pin-orange { background: #EA580C; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(234, 88, 12, 0.6); }
+        .pin-coral { background: #E11D48; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(225, 29, 72, 0.6); }
+        .pin-indigo { background: #4F46E5; box-shadow: 0 0 0 3px #FFFFFF, 0 0 14px rgba(79, 70, 229, 0.6); }
+
+        @keyframes pinPulse {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.35); opacity: 1; }
+        }
+
+        /* 3D Round Pedestal / Cylinder Platform */
+        .pedestal-3d-unit {
+            position: relative;
+            width: 320px;
+            height: 230px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Ambient Floor Drop Shadow */
+        .pedestal-ambient-shadow {
+            position: absolute;
+            bottom: -15px;
+            width: 290px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
+            z-index: 1;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        /* 3D Extruded Cylinder with Beveled Layers */
+        .pedestal-3d-cylinder {
+            position: absolute;
+            bottom: 6px;
+            width: 285px;
+            height: 98px;
+            border-radius: 50%;
+            z-index: 2;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Top rim reflection highlight */
+        .pedestal-3d-cylinder::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 10px;
+            right: 10px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+        }
+
+        /* Platform Thematic Colors */
+        .podium-blue .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #60A5FA 0%, #2563EB 60%, #1D4ED8 100%);
+            box-shadow: 
+                0 4px 0 #1D4ED8,
+                0 8px 0 #1E40AF,
+                0 14px 0 #1E3A8A,
+                0 22px 30px rgba(30, 58, 138, 0.42);
+        }
+
+        .podium-teal .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #2DD4BF 0%, #0D9488 60%, #0F766E 100%);
+            box-shadow: 
+                0 4px 0 #0F766E,
+                0 8px 0 #115E59,
+                0 14px 0 #134E4A,
+                0 22px 30px rgba(17, 94, 89, 0.42);
+        }
+
+        .podium-purple .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #A78BFA 0%, #7C3AED 60%, #6D28D9 100%);
+            box-shadow: 
+                0 4px 0 #6D28D9,
+                0 8px 0 #5B21B6,
+                0 14px 0 #4C1D95,
+                0 22px 30px rgba(91, 33, 182, 0.42);
+        }
+
+        .podium-orange .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #FB923C 0%, #EA580C 60%, #C2410C 100%);
+            box-shadow: 
+                0 4px 0 #C2410C,
+                0 8px 0 #9A3412,
+                0 14px 0 #7C2D12,
+                0 22px 30px rgba(154, 52, 18, 0.42);
+        }
+
+        .podium-coral .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #FB7185 0%, #E11D48 60%, #BE123C 100%);
+            box-shadow: 
+                0 4px 0 #BE123C,
+                0 8px 0 #9F1239,
+                0 14px 0 #881337,
+                0 22px 30px rgba(159, 18, 57, 0.42);
+        }
+
+        .podium-indigo .pedestal-3d-cylinder {
+            background: radial-gradient(ellipse at 45% 35%, #818CF8 0%, #4F46E5 60%, #4338CA 100%);
+            box-shadow: 
+                0 4px 0 #4338CA,
+                0 8px 0 #3730A3,
+                0 14px 0 #312E81,
+                0 22px 30px rgba(55, 48, 163, 0.42);
+        }
+
+        /* Floating 3D Illustration Frame */
+        .pedestal-illustration-frame {
+            position: relative;
+            z-index: 4;
+            width: 255px;
+            height: 185px;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            margin-bottom: 30px;
+            background: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 
+                0 20px 35px -10px rgba(15, 23, 42, 0.22),
+                0 4px 10px rgba(15, 23, 42, 0.08);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: floatIllustration 4.5s ease-in-out infinite;
+        }
+
+        .stage-theme-blue .pedestal-illustration-frame { animation-delay: 0s; }
+        .stage-theme-teal .pedestal-illustration-frame { animation-delay: 0.75s; }
+        .stage-theme-purple .pedestal-illustration-frame { animation-delay: 1.5s; }
+        .stage-theme-orange .pedestal-illustration-frame { animation-delay: 2.25s; }
+        .stage-theme-coral .pedestal-illustration-frame { animation-delay: 3s; }
+        .stage-theme-indigo .pedestal-illustration-frame { animation-delay: 3.75s; }
+
+        @keyframes floatIllustration {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .pedestal-3d-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        /* Hover Interaction on Platform */
+        .pedestal-3d-unit:hover .pedestal-illustration-frame {
+            transform: translateY(-18px) scale(1.05);
+            box-shadow: 
+                0 28px 45px -12px rgba(15, 23, 42, 0.28),
+                0 8px 16px rgba(15, 23, 42, 0.1);
+        }
+
+        .pedestal-3d-unit:hover .pedestal-3d-cylinder {
+            transform: translateY(-4px);
+        }
+
+        .pedestal-3d-unit:hover .pedestal-ambient-shadow {
+            transform: scale(0.92);
+            opacity: 0.75;
+        }
+
+        /* Floating Information Callout Card */
+        .stage-floating-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid #E2E8F0;
+            border-radius: 1.5rem;
+            padding: 2.15rem 2.25rem;
+            box-shadow: 
+                0 22px 38px -10px rgba(15, 23, 42, 0.08),
+                0 2px 6px rgba(15, 23, 42, 0.04);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .stage-floating-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 
+                0 30px 50px -12px rgba(15, 23, 42, 0.14),
+                0 8px 18px rgba(15, 23, 42, 0.06);
+            border-color: #CBD5E1;
+        }
+
+        /* Card Top Header */
+        .card-top-header {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Circular Numbered Badge */
+        .stage-number-orb {
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+        }
+
+        .stage-number-orb::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            pointer-events: none;
+        }
+
+        .orb-blue { background: linear-gradient(135deg, #3B82F6, #1D4ED8); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35); }
+        .orb-teal { background: linear-gradient(135deg, #14B8A6, #0F766E); box-shadow: 0 8px 18px rgba(13, 148, 136, 0.35); }
+        .orb-purple { background: linear-gradient(135deg, #8B5CF6, #6D28D9); box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35); }
+        .orb-orange { background: linear-gradient(135deg, #F97316, #C2410C); box-shadow: 0 8px 18px rgba(234, 88, 12, 0.35); }
+        .orb-coral { background: linear-gradient(135deg, #F43F5E, #BE123C); box-shadow: 0 8px 18px rgba(225, 29, 72, 0.35); }
+        .orb-indigo { background: linear-gradient(135deg, #6366F1, #4338CA); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35); }
+
+        /* Meta text in Card */
+        .stage-tag-group {
+            flex: 1;
+        }
+
+        .stage-kicker-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .text-blue { color: #2563EB; }
+        .text-teal { color: #0D9488; }
+        .text-purple { color: #7C3AED; }
+        .text-orange { color: #EA580C; }
+        .text-coral { color: #E11D48; }
+        .text-indigo { color: #4F46E5; }
+
+        .stage-main-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .stage-summary-text {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 1.25rem 0;
+        }
+
+        .stage-chips-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .stage-chip-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+
+        .stage-chip-tag:hover {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+            transform: translateY(-1px);
+        }
+
+        /* Bottom Section CTA */
+        .journey-bottom-cta {
+            margin-top: 5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .journey-cta-box {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 1.5rem;
+            padding: 2.25rem 2.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            box-shadow: 0 16px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        .journey-cta-text h4 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        .journey-cta-text p {
+            font-size: 0.95rem;
+            color: #64748B;
+            margin: 0;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .journey-winding-svg,
+            .stage-dotted-connector {
+                display: none !important;
+            }
+
+            .journey-stages-container {
+                gap: 4rem;
+            }
+
+            .journey-stage-row,
+            .journey-stage-row.align-card-left,
+            .journey-stage-row.align-card-right {
+                flex-direction: column !important;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            .stage-card-wrapper,
+            .stage-podium-wrapper {
+                width: 100%;
+                max-width: 520px;
+            }
+
+            .pedestal-3d-unit {
+                width: 300px;
+                height: 210px;
+            }
+
+            .pedestal-3d-cylinder {
+                width: 260px;
+                height: 88px;
+            }
+
+            .pedestal-illustration-frame {
+                width: 230px;
+                height: 165px;
+            }
+
+            .pedestal-ambient-shadow {
+                width: 270px;
+            }
+
+            .journey-cta-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #sec-included {
+                padding: 4rem 0 4.5rem;
+            }
+
+            .stage-floating-card {
+                padding: 1.5rem 1.35rem;
+            }
+
+            .stage-number-orb {
+                width: 46px;
+                height: 46px;
+                min-width: 46px;
+                font-size: 1.15rem;
+            }
+
+            .stage-main-title {
+                font-size: 1.15rem;
+            }
+
+            .stage-summary-text {
+                font-size: 0.88rem;
+            }
+
+            .journey-mode-switcher {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 1rem;
+                padding: 0.5rem;
+            }
+
+            .journey-mode-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1172,85 +1768,351 @@
     <!-- =================================================================== -->
     <!-- SECTION 5: WHAT'S INCLUDED                                          -->
     <!-- =================================================================== -->
+        <!-- SECTION: 3D WINDING ROAD CAREER JOURNEY (DELIVERABLES) -->
     <section id="sec-included" class="sec-padding sec-bg-slate">
-        <div class="container">
+        <!-- Ambient background soft lighting -->
+        <div class="journey-ambient-glow glow-1"></div>
+        <div class="journey-ambient-glow glow-2"></div>
+        <div class="journey-ambient-glow glow-3"></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
             <div class="sec-header">
-                <span class="sec-tag">Deliverables</span>
+                <span class="sec-tag">Student Guidance Pathway</span>
                 <h2 class="sec-title">What Is Included in Your Guidance Session</h2>
                 <p class="sec-subtitle">
-                    Concrete, documented toolkits designed to guide your next 3 years of academic and career progression.
+                    A continuous, 6-stage structured roadmap engineered to transform career confusion into total academic and professional certainty.
                 </p>
-            </div>
-
-            <div class="grid-3">
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Document_icon_with_brain_symbol_5ffa18b0_2K.jpg" alt="Psychometric Evaluation Report" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    </div>
-                    <h3 class="card-title">Psychometric Evaluation Report</h3>
-                    <p class="card-desc">Full diagnostic breakdown of cognitive abilities, analytical strengths, and dominant personality traits.</p>
-                </div>
-
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Open_map_icon_with_path_71ab34d4_2K.jpg" alt="3-Year Action Blueprint" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap" style="background: #ECFDF5; color: #10B981;">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                    </div>
-                    <h3 class="card-title">3-Year Action Blueprint</h3>
-                    <p class="card-desc">Semester-by-semester roadmap covering entrance exams, technical skills, and internship timelines.</p>
-                </div>
-
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Graduation_cap_on_checklist_2d165eb5_2K.jpg" alt="Curated Stream & College Matrix" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap" style="background: #FFF7ED; color: var(--orange);">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
-                    </div>
-                    <h3 class="card-title">Curated Stream &amp; College Matrix</h3>
-                    <p class="card-desc">Shortlisted colleges and degrees in Pune &amp; Maharashtra evaluated on cutoffs, fee structures, and placement records.</p>
-                </div>
-
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Calendar_icon_with_target_arrow_bb8e5617_2K.jpg" alt="Entrance Exam Strategy" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap" style="background: #FAF5FF; color: #9333EA;">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    </div>
-                    <h3 class="card-title">Entrance Exam Strategy</h3>
-                    <p class="card-desc">Targeted schedules for MHT-CET, JEE, MBA-CET, CAT, or GATE with cutoff targets and backup planning.</p>
-                </div>
-
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Two_user_avatars_talking_b717a203_2K.jpg" alt="1-on-1 Consultation Session" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap" style="background: #EFF6FF; color: #2563EB;">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                    </div>
-                    <h3 class="card-title">1-on-1 Consultation Session</h3>
-                    <p class="card-desc">60–90 minute deep dive at our Baner hub (or video call) with student and parent participation.</p>
-                </div>
-
-                <div class="card-box">
-                    <div class="card-image-wrap" style="aspect-ratio: 16 / 9;">
-                        <img src="assets/Smartphone_with_chat_and_calendar_62d3ee5e_2K.jpg" alt="30-Day Follow-Up Desk" class="card-problem-img">
-                    </div>
-                    <div class="card-icon-wrap" style="background: #F0FDFA; color: #0D9488;">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-                    </div>
-                    <h3 class="card-title">30-Day Follow-Up Desk</h3>
-                    <p class="card-desc">Direct WhatsApp support for application reviews, college form filling, and follow-up doubts.</p>
+                
+                <!-- View Mode Toggle -->
+                <div class="journey-mode-switcher">
+                    <button type="button" class="journey-mode-btn active" id="btnFlowDesc" onclick="switchJourneyOrder('normal')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                        <span>Step-by-Step Flow (01 &rarr; 06)</span>
+                    </button>
+                    <button type="button" class="journey-mode-btn" id="btnFlowAsc" onclick="switchJourneyOrder('reverse')">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                        <span>Mountain Ascent (01 at Base)</span>
+                    </button>
                 </div>
             </div>
+
+            <!-- 3D Winding Roadmap Main Canvas -->
+            <div class="journey-roadmap-canvas" id="journeyRoadmap">
+                <!-- SVG Continuous Winding S-Road Ribbon -->
+                <svg class="journey-winding-svg" viewBox="0 0 1000 2400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <defs>
+                        <!-- 3D Road Extrusion Multi-stop Gradient -->
+                        <linearGradient id="roadGradientCurb" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#3B82F6" />
+                            <stop offset="18%" stop-color="#2563EB" />
+                            <stop offset="22%" stop-color="#0D9488" />
+                            <stop offset="38%" stop-color="#14B8A6" />
+                            <stop offset="42%" stop-color="#7C3AED" />
+                            <stop offset="58%" stop-color="#8B5CF6" />
+                            <stop offset="62%" stop-color="#EA580C" />
+                            <stop offset="78%" stop-color="#F97316" />
+                            <stop offset="82%" stop-color="#E11D48" />
+                            <stop offset="95%" stop-color="#F43F5E" />
+                            <stop offset="100%" stop-color="#4F46E5" />
+                        </linearGradient>
+
+                        <!-- Soft Road Drop Shadow -->
+                        <filter id="roadShadowFilter" x="-10%" y="-5%" width="120%" height="110%" filterUnits="userSpaceOnUse">
+                            <feGaussianBlur stdDeviation="16" result="blur" />
+                            <feColorMatrix type="matrix" values="0 0 0 0 0.05   0 0 0 0 0.09   0 0 0 0 0.16  0 0 0 0.14 0"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Path 1: Deep Floor Ambient Shadow -->
+                    <path class="road-path-shadow" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="rgba(15, 23, 42, 0.12)" stroke-width="72" stroke-linecap="round" fill="none" filter="url(#roadShadowFilter)" />
+
+                    <!-- Path 2: 3D Colored Side Curb Extrusion -->
+                    <path class="road-path-curb" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="url(#roadGradientCurb)" stroke-width="56" stroke-linecap="round" fill="none" />
+
+                    <!-- Path 3: Inner Road Bevel Bedding -->
+                    <path class="road-path-bed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="#E2E8F0" stroke-width="46" stroke-linecap="round" fill="none" />
+
+                    <!-- Path 4: Smooth Pure White Asphalt Surface -->
+                    <path class="road-path-surface" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" fill="none" />
+
+                    <!-- Path 5: Dashed Center Lane Divider -->
+                    <path class="road-path-dashed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="#94A3B8" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" fill="none" opacity="0.6" />
+                </svg>
+
+                <!-- Stages Rows Container -->
+                <div class="journey-stages-container" id="stagesContainer">
+                    
+                    <!-- STAGE 01 -->
+                    <div class="journey-stage-row align-card-left stage-theme-blue" data-stage="1">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-blue">01</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-blue">STAGE 01</span>
+                                        <h3 class="stage-main-title">Psychometric Evaluation Report</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Understand the student's abilities, interests, analytical strengths, and dominant personality traits.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; Cognitive Abilities Breakdown</span>
+                                    <span class="stage-chip-tag">&#10003; Spatial &amp; Analytical Aptitude</span>
+                                    <span class="stage-chip-tag">&#10003; 12+ Page PDF Dossier</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-blue"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-blue">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Document_icon_with_brain_symbol_5ffa18b0_2K.jpg" alt="Psychometric Evaluation Report" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 02 -->
+                    <div class="journey-stage-row align-card-right stage-theme-teal" data-stage="2">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-teal">02</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-teal">STAGE 02</span>
+                                        <h3 class="stage-main-title">1-on-1 Consultation Session</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Discuss the evaluation results, understand career interests, and explore suitable career options with an expert counsellor.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; 60–90 Min In-Depth Session</span>
+                                    <span class="stage-chip-tag">&#10003; Baner Hub / Google Meet</span>
+                                    <span class="stage-chip-tag">&#10003; Parent-Student Alignment</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-teal"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-teal">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Two_user_avatars_talking_b717a203_2K.jpg" alt="1-on-1 Consultation Session" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 03 -->
+                    <div class="journey-stage-row align-card-left stage-theme-purple" data-stage="3">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-purple">03</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-purple">STAGE 03</span>
+                                        <h3 class="stage-main-title">Curated Stream &amp; College Matrix</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Shortlist suitable streams, courses, and colleges based on eligibility, cutoffs, fee structures, and placement records.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; Pune &amp; Maharashtra Colleges</span>
+                                    <span class="stage-chip-tag">&#10003; Real Historical Cutoffs</span>
+                                    <span class="stage-chip-tag">&#10003; ROI &amp; Placement Analysis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-purple"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-purple">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Graduation_cap_on_checklist_2d165eb5_2K.jpg" alt="Curated Stream & College Matrix" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 04 -->
+                    <div class="journey-stage-row align-card-right stage-theme-orange" data-stage="4">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-orange">04</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-orange">STAGE 04</span>
+                                        <h3 class="stage-main-title">Entrance Exam Strategy</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Get targeted preparation strategies for MHT-CET, JEE, MBA-CET, CAT, and other entrance examinations.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; MHT-CET / JEE / MBA-CET</span>
+                                    <span class="stage-chip-tag">&#10003; Realistic Percentile Target</span>
+                                    <span class="stage-chip-tag">&#10003; Backup Admission Routes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-orange"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-orange">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Calendar_icon_with_target_arrow_bb8e5617_2K.jpg" alt="Entrance Exam Strategy" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 05 -->
+                    <div class="journey-stage-row align-card-left stage-theme-coral" data-stage="5">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-coral">05</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-coral">STAGE 05</span>
+                                        <h3 class="stage-main-title">3-Year Action Blueprint</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Create a semester-by-semester roadmap covering academic goals, technical skills, entrance exams, internships, and career development.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; Semester-by-Semester Milestones</span>
+                                    <span class="stage-chip-tag">&#10003; High-Demand Industry Skills</span>
+                                    <span class="stage-chip-tag">&#10003; Internship &amp; Project Track</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-coral"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-coral">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Open_map_icon_with_path_71ab34d4_2K.jpg" alt="3-Year Action Blueprint" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 06 -->
+                    <div class="journey-stage-row align-card-right stage-theme-indigo" data-stage="6">
+                        <!-- Floating Callout Card -->
+                        <div class="stage-card-wrapper">
+                            <div class="stage-floating-card">
+                                <div class="card-top-header">
+                                    <div class="stage-number-orb orb-indigo">06</div>
+                                    <div class="stage-tag-group">
+                                        <span class="stage-kicker-label text-indigo">STAGE 06</span>
+                                        <h3 class="stage-main-title">30-Day Follow-Up Desk</h3>
+                                    </div>
+                                </div>
+                                <p class="stage-summary-text">
+                                    Receive continued guidance, application assistance, progress tracking, and support throughout the admission process.
+                                </p>
+                                <div class="stage-chips-wrap">
+                                    <span class="stage-chip-tag">&#10003; Direct Senior Advisor WhatsApp</span>
+                                    <span class="stage-chip-tag">&#10003; College Form-Filling Assistance</span>
+                                    <span class="stage-chip-tag">&#10003; Round-by-Round CAP Tracking</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Connector Dotted Guideline with Pin -->
+                        <div class="stage-dotted-connector">
+                            <span class="connector-dash-line"></span>
+                            <span class="connector-orb-pin pin-indigo"></span>
+                        </div>
+
+                        <!-- 3D Pedestal Platform + Illustration -->
+                        <div class="stage-podium-wrapper">
+                            <div class="pedestal-3d-unit podium-indigo">
+                                <div class="pedestal-ambient-shadow"></div>
+                                <div class="pedestal-3d-cylinder"></div>
+                                <div class="pedestal-illustration-frame">
+                                    <img src="assets/Smartphone_with_chat_and_calendar_62d3ee5e_2K.jpg" alt="30-Day Follow-Up Desk" class="pedestal-3d-image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Bottom CTA banner inside section -->
+            <div class="journey-bottom-cta">
+                <div class="journey-cta-box">
+                    <div class="journey-cta-text">
+                        <h4>Ready to start your structured career roadmap?</h4>
+                        <p>Book your 1-on-1 counseling session with our senior advisor at Baner, Pune.</p>
+                    </div>
+                    <a href="#sec-lead-form" class="btn-primary" style="padding: 0.9rem 1.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800;">
+                        <span>Book Counseling Session</span>
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
         </div>
     </section>
+
 
     <!-- =================================================================== -->
     <!-- SECTION 6: HOW IT WORKS                                             -->
@@ -1759,5 +2621,29 @@
             }
         })()
     </script>
-</body>
+
+    <script>
+        // 3D Winding Roadmap Order Switcher (Normal Flow vs Mountain Ascent)
+        function switchJourneyOrder(mode) {
+            const canvas = document.getElementById('journeyRoadmap');
+            const container = document.getElementById('stagesContainer');
+            const btnDesc = document.getElementById('btnFlowDesc');
+            const btnAsc = document.getElementById('btnFlowAsc');
+
+            if (!container || !canvas) return;
+
+            if (mode === 'reverse') {
+                container.classList.add('ascending-order');
+                canvas.classList.add('ascending-order');
+                if (btnAsc) btnAsc.classList.add('active');
+                if (btnDesc) btnDesc.classList.remove('active');
+            } else {
+                container.classList.remove('ascending-order');
+                canvas.classList.remove('ascending-order');
+                if (btnDesc) btnDesc.classList.add('active');
+                if (btnAsc) btnAsc.classList.remove('active');
+            }
+        }
+    </script>
+    </body>
 </html>
