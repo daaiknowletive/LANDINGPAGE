@@ -1444,53 +1444,66 @@
         }
     
         /* ==========================================================================
-           3D CAREER COUNSELOR ROBOT MASCOT COMPANION
+           3D CAREER COUNSELOR ROBOT MASCOT - CURSOR GLIDE & REALISTIC JET THRUSTERS
            ========================================================================== */
 
-        .floating-robot-guide {
+        #floatingRobotCompanion {
             position: fixed;
-            bottom: 95px;
-            right: 24px;
-            z-index: 48;
-            cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            pointer-events: none;
+            will-change: transform;
             user-select: none;
             -webkit-user-select: none;
+            transform: translate3d(-9999px, -9999px, 0); /* Off-screen until JS inits */
         }
 
         .robot-guide-inner {
             position: relative;
-            display: flex;
+            display: inline-flex;
             flex-direction: column;
-            align-items: flex-end;
+            align-items: center;
+            width: 150px;
         }
 
-        /* Speech Bubble */
+        /* Speech Bubble attached above robot */
         .robot-speech-bubble {
-            background: #FFFFFF;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             border: 1.5px solid #E2E8F0;
-            padding: 0.38rem 0.85rem;
+            padding: 0.42rem 0.95rem;
             border-radius: 9999px;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
-            font-size: 0.75rem;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+            font-size: 0.8rem;
             font-weight: 800;
             color: var(--navy);
-            margin-bottom: -5px;
-            margin-right: 8px;
+            margin-bottom: -8px;
             white-space: nowrap;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            animation: bubbleBob 3s ease-in-out infinite;
+            gap: 0.4rem;
+            animation: bubbleHover 3s ease-in-out infinite;
             position: relative;
-            z-index: 2;
+            z-index: 10;
+            pointer-events: auto; /* Allow clicking the pill if desired */
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .robot-speech-bubble:hover {
+            transform: scale(1.06);
+            border-color: #3B82F6;
+            color: #2563EB;
         }
 
         .robot-speech-bubble::after {
             content: '';
             position: absolute;
             bottom: -5px;
-            right: 22px;
+            left: 50%;
+            margin-left: -4px;
             width: 9px;
             height: 9px;
             background: #FFFFFF;
@@ -1499,41 +1512,148 @@
             transform: rotate(45deg);
         }
 
-        /* 3D Robot Mascot Image */
+        /* Robot Mascot Frame */
+        .robot-mascot-frame {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 3D Robot Mascot Cutout */
         .robot-mascot-avatar {
-            width: 105px;
-            height: auto;
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
             display: block;
-            filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.28));
-            animation: floatRobot 4s ease-in-out infinite;
+            position: relative;
+            z-index: 5;
+            filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.32));
+            animation: mascotGentleHover 4s ease-in-out infinite;
             transform-origin: center;
         }
 
-        @keyframes floatRobot {
+        @keyframes mascotGentleHover {
             0%, 100% {
                 transform: translateY(0px) rotate(0deg);
             }
             50% {
-                transform: translateY(-12px) rotate(2.5deg);
+                transform: translateY(-8px) rotate(1.5deg);
             }
         }
 
-        @keyframes bubbleBob {
+        @keyframes bubbleHover {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-4px); }
         }
 
-        .floating-robot-guide:hover {
-            transform: scale(1.1) translateY(-6px);
+        /* ==========================================================================
+           REALISTIC GLOWING JET THRUSTER FLAME SYSTEM
+           Positioned right behind/under the robot's dual rocket nozzles
+           ========================================================================== */
+
+        .robot-jetpack-thruster {
+            position: absolute;
+            top: 58%;
+            right: 8%;
+            width: 60px;
+            height: 95px;
+            z-index: 2;
+            transform-origin: 30% 0%;
+            transform: rotate(38deg) scale(0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .floating-robot-guide:hover .robot-speech-bubble {
-            border-color: #3B82F6;
-            color: #2563EB;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+        /* Active Scrolling Ignition */
+        .robot-jetpack-thruster.ignited {
+            opacity: 1;
+            transform: rotate(38deg) scale(1);
+            animation: thrusterBlaze 0.1s infinite alternate ease-in-out;
+            transition: opacity 0.12s ease-out, transform 0.12s ease-out;
         }
 
-        /* In-section Hero Navigator in the Winding Road Section */
+        /* Ambient Outer Fire Glow */
+        .thruster-glow {
+            position: absolute;
+            top: -5px;
+            left: 5px;
+            width: 50px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at 50% 20%, rgba(255, 120, 0, 0.9) 0%, rgba(255, 60, 0, 0.5) 50%, rgba(255, 0, 0, 0) 80%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+
+        /* Outer Fiery Orange-Gold Flame Plume */
+        .thruster-flame-outer {
+            position: absolute;
+            top: 0;
+            left: 10px;
+            width: 36px;
+            height: 85px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFD43B 22%, #FF922B 48%, #F76707 72%, rgba(224, 49, 49, 0) 100%);
+            border-radius: 50% 50% 35% 35% / 40% 40% 60% 60%;
+            filter: blur(1.5px) drop-shadow(0 0 16px rgba(255, 107, 0, 0.95));
+        }
+
+        /* White-Hot Intense Inner Core */
+        .thruster-flame-core {
+            position: absolute;
+            top: 2px;
+            left: 17px;
+            width: 22px;
+            height: 52px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF9DB 55%, rgba(255, 236, 153, 0) 100%);
+            border-radius: 50% 50% 30% 30% / 35% 35% 65% 65%;
+            filter: blur(0.8px) drop-shadow(0 0 8px #FFFFFF);
+        }
+
+        /* Blue Ion Ring at Jetpack Nozzle Base */
+        .thruster-ion-ring {
+            position: absolute;
+            top: -2px;
+            left: 15px;
+            width: 26px;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, #67E8F9 0%, #06B6D4 60%, rgba(8, 145, 178, 0) 100%);
+            filter: blur(1px) drop-shadow(0 0 8px #22D3EE);
+        }
+
+        /* Trailing Sparks / Embers */
+        .thruster-spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #FFE066;
+            box-shadow: 0 0 6px #FFA94D;
+        }
+        .spark-1 { top: 65px; left: 16px; animation: sparkDrift 0.3s infinite ease-out; }
+        .spark-2 { top: 78px; left: 28px; animation: sparkDrift 0.35s infinite 0.1s ease-out; }
+
+        @keyframes thrusterBlaze {
+            0% {
+                transform: rotate(37deg) scale(0.96, 0.94);
+                filter: brightness(1);
+            }
+            100% {
+                transform: rotate(39deg) scale(1.05, 1.14);
+                filter: brightness(1.22);
+            }
+        }
+
+        @keyframes sparkDrift {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(18px) scale(0.2); opacity: 0; }
+        }
+
+        /* In-Section Mascot Banner (Winding Road Header) */
         .journey-mascot-banner {
             display: flex;
             align-items: center;
@@ -1552,7 +1672,7 @@
             width: 58px;
             height: auto;
             filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
-            animation: floatRobot 3.5s ease-in-out infinite;
+            animation: mascotGentleHover 3.5s ease-in-out infinite;
         }
 
         .journey-mascot-text {
@@ -1568,21 +1688,49 @@
             font-size: 0.92rem;
         }
 
+        /* Mobile Sizing & Responsive Rules */
         @media (max-width: 768px) {
-            .floating-robot-guide {
-                bottom: 140px;
-                right: 16px;
-            }
+            .robot-guide-inner,
+            .robot-mascot-frame,
             .robot-mascot-avatar {
-                width: 82px;
+                width: 100px;
+                height: 100px;
             }
+
+            .robot-jetpack-thruster {
+                top: 56%;
+                right: 6%;
+                width: 42px;
+                height: 65px;
+            }
+
+            .thruster-glow {
+                width: 36px;
+                height: 55px;
+            }
+
+            .thruster-flame-outer {
+                width: 25px;
+                height: 58px;
+                left: 7px;
+            }
+
+            .thruster-flame-core {
+                width: 15px;
+                height: 36px;
+                left: 12px;
+            }
+
+            .thruster-ion-ring {
+                width: 18px;
+                height: 9px;
+                left: 10px;
+            }
+
             .robot-speech-bubble {
-                font-size: 0.7rem;
-                padding: 0.25rem 0.65rem;
-            }
-            .journey-mascot-banner {
-                border-radius: 1.25rem;
-                padding: 0.75rem 1rem;
+                font-size: 0.72rem;
+                padding: 0.3rem 0.75rem;
+                margin-bottom: -5px;
             }
         }
     </style>
@@ -2799,23 +2947,142 @@
         }
     </script>
     
-    <!-- Floating 3D Career Counselor Robot Companion -->
-    <div id="floatingRobotCompanion" class="floating-robot-guide" role="button" aria-label="Book Career Consultation" title="Click to book consultation with senior counselor">
+    <!-- Floating 3D Career Counselor Robot Companion (Smooth Cursor Following + Scroll Thrusters) -->
+    <div id="floatingRobotCompanion" aria-hidden="true">
         <div class="robot-guide-inner">
-            <div class="robot-speech-bubble">
+            <!-- Speech Bubble (Clickable) -->
+            <div class="robot-speech-bubble" id="robotSpeechBubble" role="button" aria-label="Book Career Consultation" title="Click to book consultation with senior counselor">
                 <span>Start Journey! 🚀</span>
             </div>
-            <img src="assets/career-robot-mascot.png" alt="Knowletive 3D Career Robot" class="robot-mascot-avatar">
+
+            <!-- Mascot Frame with Robot Image & Realistic Jet Flame System -->
+            <div class="robot-mascot-frame">
+                <!-- 3D Mascot PNG -->
+                <img src="assets/career-robot-mascot.png" alt="Knowletive 3D Career Robot" class="robot-mascot-avatar">
+
+                <!-- Realistic Jetpack Thruster Flame (Ignites during scroll, fades out on idle) -->
+                <div class="robot-jetpack-thruster" id="robotJetThruster">
+                    <div class="thruster-glow"></div>
+                    <div class="thruster-flame-outer"></div>
+                    <div class="thruster-flame-core"></div>
+                    <div class="thruster-ion-ring"></div>
+                    <div class="thruster-spark spark-1"></div>
+                    <div class="thruster-spark spark-2"></div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- Smooth Cursor Following & Scroll Flame Controller Script -->
     <script>
-        document.getElementById('floatingRobotCompanion')?.addEventListener('click', function () {
-            const formSec = document.getElementById('sec-lead-form');
-            if (formSec) {
-                formSec.scrollIntoView({ behavior: 'smooth' });
+        (function () {
+            const companion = document.getElementById('floatingRobotCompanion');
+            const thruster = document.getElementById('robotJetThruster');
+            const speechBubble = document.getElementById('robotSpeechBubble');
+            if (!companion || !thruster) return;
+
+            // Speech bubble click scrolls to lead form
+            speechBubble?.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const formSec = document.getElementById('sec-lead-form');
+                if (formSec) {
+                    formSec.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            // Dimensions helper
+            const isMobile = () => window.innerWidth <= 768;
+            const getMascotWidth = () => isMobile() ? 100 : 150;
+            const getMascotHeight = () => isMobile() ? 100 : 150;
+
+            // Smooth Cursor Following (Lerp Easing)
+            // Default target at comfortable bottom-right before mouse moves
+            let targetX = window.innerWidth - getMascotWidth() - 35;
+            let targetY = window.innerHeight - getMascotHeight() - 110;
+            let currentX = targetX;
+            let currentY = targetY;
+            let currentTilt = 0;
+            let hasMouseMoved = false;
+
+            // Track mouse cursor with +30px offset
+            window.addEventListener('mousemove', function (e) {
+                hasMouseMoved = true;
+                const mWidth = getMascotWidth();
+                const mHeight = getMascotHeight();
+
+                // Target position offset +30px X and +30px Y
+                let tx = e.clientX + 30;
+                let ty = e.clientY + 30;
+
+                // Viewport clamping so mascot stays fully on screen
+                const maxX = window.innerWidth - mWidth - 15;
+                const maxY = window.innerHeight - mHeight - 20;
+                targetX = Math.max(15, Math.min(maxX, tx));
+                targetY = Math.max(15, Math.min(maxY, ty));
+            }, { passive: true });
+
+            // Handle touch drag smoothly on mobile
+            window.addEventListener('touchmove', function (e) {
+                if (e.touches && e.touches[0]) {
+                    const touch = e.touches[0];
+                    const mWidth = getMascotWidth();
+                    const mHeight = getMascotHeight();
+                    targetX = Math.max(10, Math.min(window.innerWidth - mWidth - 10, touch.clientX + 20));
+                    targetY = Math.max(10, Math.min(window.innerHeight - mHeight - 20, touch.clientY + 20));
+                }
+            }, { passive: true });
+
+            // Window resize: re-clamp position
+            window.addEventListener('resize', function () {
+                if (!hasMouseMoved) {
+                    targetX = window.innerWidth - getMascotWidth() - 35;
+                    targetY = window.innerHeight - getMascotHeight() - 110;
+                }
+            });
+
+            // 60FPS Animation Loop using requestAnimationFrame and Lerp
+            const LERP_SMOOTHNESS = 0.07; // 0.06 - 0.08 smoothness
+            function animateMascot() {
+                const dx = targetX - currentX;
+                const dy = targetY - currentY;
+
+                // Interpolate position
+                currentX += dx * LERP_SMOOTHNESS;
+                currentY += dy * LERP_SMOOTHNESS;
+
+                // Gentle bank/tilt angle toward movement direction (max 14 degrees)
+                const targetTilt = Math.max(-14, Math.min(14, dx * 0.12));
+                currentTilt += (targetTilt - currentTilt) * 0.1;
+
+                // Apply GPU-accelerated translate3d
+                companion.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) rotate(${currentTilt.toFixed(2)}deg)`;
+
+                requestAnimationFrame(animateMascot);
             }
-        });
+            requestAnimationFrame(animateMascot);
+
+            // =========================================================================
+            // SCROLL-TRIGGERED JET FLAME CONTROLLER (ON / OFF)
+            // =========================================================================
+            let scrollTimer = null;
+            let isScrolling = false;
+
+            window.addEventListener('scroll', function () {
+                // Ignite flame immediately on scroll
+                if (!isScrolling) {
+                    isScrolling = true;
+                    thruster.classList.add('ignited');
+                }
+
+                // Reset idle timeout (~150ms of inactivity shuts down flame)
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(function () {
+                    isScrolling = false;
+                    thruster.classList.remove('ignited');
+                }, 150);
+            }, { passive: true });
+        })();
     </script>
+    
     </body>
 </html>
