@@ -1442,6 +1442,149 @@
                 justify-content: center;
             }
         }
+    
+        /* ==========================================================================
+           3D CAREER COUNSELOR ROBOT MASCOT COMPANION
+           ========================================================================== */
+
+        .floating-robot-guide {
+            position: fixed;
+            bottom: 95px;
+            right: 24px;
+            z-index: 48;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .robot-guide-inner {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        /* Speech Bubble */
+        .robot-speech-bubble {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            padding: 0.38rem 0.85rem;
+            border-radius: 9999px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: -5px;
+            margin-right: 8px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            animation: bubbleBob 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .robot-speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 22px;
+            width: 9px;
+            height: 9px;
+            background: #FFFFFF;
+            border-right: 1.5px solid #E2E8F0;
+            border-bottom: 1.5px solid #E2E8F0;
+            transform: rotate(45deg);
+        }
+
+        /* 3D Robot Mascot Image */
+        .robot-mascot-avatar {
+            width: 105px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 14px 22px rgba(15, 23, 42, 0.28));
+            animation: floatRobot 4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes floatRobot {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(2.5deg);
+            }
+        }
+
+        @keyframes bubbleBob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .floating-robot-guide:hover {
+            transform: scale(1.1) translateY(-6px);
+        }
+
+        .floating-robot-guide:hover .robot-speech-bubble {
+            border-color: #3B82F6;
+            color: #2563EB;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+        }
+
+        /* In-section Hero Navigator in the Winding Road Section */
+        .journey-mascot-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 9999px;
+            padding: 0.65rem 1.6rem 0.65rem 1rem;
+            max-width: 490px;
+            margin: 0 auto 2.5rem;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .journey-mascot-img {
+            width: 58px;
+            height: auto;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+            animation: floatRobot 3.5s ease-in-out infinite;
+        }
+
+        .journey-mascot-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .journey-mascot-text strong {
+            color: var(--navy);
+            display: block;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 768px) {
+            .floating-robot-guide {
+                bottom: 140px;
+                right: 16px;
+            }
+            .robot-mascot-avatar {
+                width: 82px;
+            }
+            .robot-speech-bubble {
+                font-size: 0.7rem;
+                padding: 0.25rem 0.65rem;
+            }
+            .journey-mascot-banner {
+                border-radius: 1.25rem;
+                padding: 0.75rem 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1782,6 +1925,16 @@
                 <p class="sec-subtitle">
                     A continuous, 6-stage structured roadmap engineered to transform career confusion into total academic and professional certainty.
                 </p>
+
+                <!-- 3D Mascot Navigator Badge -->
+                <div class="journey-mascot-banner">
+                    <img src="assets/career-robot-mascot.png" alt="Knowletive AI Career Navigator" class="journey-mascot-img">
+                    <div class="journey-mascot-text">
+                        <strong>Meet Your Career Navigator Robot</strong>
+                        Guided assessment &bull; Zero guesswork &bull; 100% data-backed
+                    </div>
+                </div>
+    
                 
                 <!-- View Mode Toggle -->
                 <div class="journey-mode-switcher">
@@ -2644,6 +2797,25 @@
                 if (btnAsc) btnAsc.classList.remove('active');
             }
         }
+    </script>
+    
+    <!-- Floating 3D Career Counselor Robot Companion -->
+    <div id="floatingRobotCompanion" class="floating-robot-guide" role="button" aria-label="Book Career Consultation" title="Click to book consultation with senior counselor">
+        <div class="robot-guide-inner">
+            <div class="robot-speech-bubble">
+                <span>Start Journey! 🚀</span>
+            </div>
+            <img src="assets/career-robot-mascot.png" alt="Knowletive 3D Career Robot" class="robot-mascot-avatar">
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('floatingRobotCompanion')?.addEventListener('click', function () {
+            const formSec = document.getElementById('sec-lead-form');
+            if (formSec) {
+                formSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
     </script>
     </body>
 </html>
