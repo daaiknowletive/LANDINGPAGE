@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+nginx.conf
+*.py
+*.pyc
+__pycache__
+.vscode
+.idea
+*.tmp
