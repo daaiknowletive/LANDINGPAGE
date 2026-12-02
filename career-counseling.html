@@ -916,12 +916,12 @@
         }
     
         /* ==========================================================================
-           3D SCROLL-DRIVEN SPIRAL / HELIX JOURNEY - CAREER GUIDANCE SECTION
-           True CSS 3D Perspective + Scroll-Synchronized Y-Axis Helix Rotation
+           3D WINDING ROAD INFOGRAPHIC - CAREER JOURNEY SECTION
+           Inspired by 3D Isometric Pathway Infographic
            ========================================================================== */
 
         #sec-included {
-            background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 25%, #F5F3FF 55%, #ECFEFF 82%, #F8FAFC 100%);
+            background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 50%, #F8FAFC 100%);
             position: relative;
             overflow: hidden;
             padding: 5.5rem 0 6.5rem;
@@ -929,22 +929,20 @@
             border-bottom: 1px solid var(--border);
         }
 
-        /* Ambient background lighting with scroll parallax */
+        /* Ambient background lighting */
         .journey-ambient-glow {
             position: absolute;
-            width: 620px;
-            height: 620px;
+            width: 600px;
+            height: 600px;
             border-radius: 50%;
             filter: blur(130px);
             pointer-events: none;
-            opacity: 0.42;
+            opacity: 0.35;
             z-index: 0;
-            will-change: transform;
         }
-        .glow-1 { top: 4%; right: -120px; background: #DBEAFE; }
-        .glow-2 { top: 38%; left: -160px; background: #EDE9FE; }
-        .glow-3 { bottom: 8%; right: -120px; background: #CCFBF1; }
-        .glow-4 { top: 68%; left: -100px; background: #FFEDD5; }
+        .glow-1 { top: 5%; right: -120px; background: #DBEAFE; }
+        .glow-2 { top: 40%; left: -160px; background: #EDE9FE; }
+        .glow-3 { bottom: 10%; right: -120px; background: #FFEDD5; }
 
         /* View Mode Switcher Controls */
         .journey-mode-switcher {
@@ -955,7 +953,7 @@
             border-radius: 9999px;
             border: 1.5px solid #E2E8F0;
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-            margin-top: 1.5rem;
+            margin-top: 1.75rem;
             gap: 0.35rem;
         }
 
@@ -984,159 +982,15 @@
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
         }
 
-        /* Spiral Stage Progress HUD (Sticky at top of canvas while scrolling) */
-        .spiral-hud-bar {
-            position: sticky;
-            top: 76px;
-            z-index: 20;
-            max-width: 680px;
-            margin: 2rem auto 0;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1.5px solid rgba(203, 213, 225, 0.85);
-            border-radius: 9999px;
-            padding: 0.45rem 0.95rem;
-            box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .spiral-hud-dots {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            flex: 1;
-            justify-content: space-between;
-        }
-
-        .spiral-hud-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            padding: 0.32rem 0.65rem;
-            border-radius: 9999px;
-            border: 1px solid transparent;
-            background: transparent;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #64748B;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            min-height: 34px;
-        }
-
-        .spiral-hud-btn:hover {
-            color: var(--navy);
-            background: #F1F5F9;
-        }
-
-        .spiral-hud-btn.is-active {
-            background: var(--navy);
-            color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(10, 37, 64, 0.22);
-        }
-
-        .spiral-hud-pct {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 900;
-            color: var(--sky);
-            background: #E0F2FE;
-            padding: 0.28rem 0.65rem;
-            border-radius: 9999px;
-            white-space: nowrap;
-            min-width: 56px;
-            text-align: center;
-        }
-
-        /* 3D Spiral Roadmap Canvas Wrapper */
+        /* Roadmap Canvas Wrapper */
         .journey-roadmap-canvas {
             position: relative;
-            max-width: 1080px;
+            max-width: 1050px;
             margin: 3.5rem auto 0;
-            z-index: 2;
-            perspective: 1450px;
-            perspective-origin: 50% 45%;
-            transform-style: preserve-3d;
-        }
-
-        /* Central 3D Helix Axis & Rotating Spiral Staircase Rungs */
-        .helix-3d-axis-wrap {
-            position: absolute;
-            top: 40px;
-            bottom: 40px;
-            left: 50%;
-            width: 240px;
-            margin-left: -120px;
-            pointer-events: none;
             z-index: 1;
-            perspective: 1200px;
-            transform-style: preserve-3d;
         }
 
-        .helix-3d-spine-core {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 4px;
-            margin-left: -2px;
-            border-radius: 9999px;
-            background: linear-gradient(180deg,
-                rgba(59, 130, 246, 0.35) 0%,
-                rgba(20, 184, 166, 0.45) 20%,
-                rgba(139, 92, 246, 0.45) 45%,
-                rgba(249, 115, 22, 0.45) 70%,
-                rgba(244, 63, 94, 0.45) 85%,
-                rgba(79, 70, 229, 0.4) 100%);
-            box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
-        }
-
-        .helix-3d-rotor {
-            position: absolute;
-            inset: 0;
-            transform-style: preserve-3d;
-            will-change: transform;
-        }
-
-        .helix-rung-3d {
-            position: absolute;
-            left: 50%;
-            width: 150px;
-            height: 16px;
-            margin-left: -75px;
-            border-radius: 9999px;
-            transform-style: preserve-3d;
-            backface-visibility: visible;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 4px;
-            opacity: 0.72;
-        }
-
-        .helix-rung-bar {
-            width: 100%;
-            height: 5px;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, rgba(148, 163, 184, 0.15), rgba(255, 255, 255, 0.9), rgba(148, 163, 184, 0.15));
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
-        }
-
-        .helix-rung-orb {
-            width: 14px;
-            height: 14px;
-            min-width: 14px;
-            border-radius: 50%;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-        }
-
-        /* Continuous 3D-Projected Twisting SVG Spiral Ribbon */
+        /* Continuous SVG Winding Road */
         .journey-winding-svg {
             position: absolute;
             top: 0;
@@ -1146,15 +1000,12 @@
             pointer-events: none;
             z-index: 1;
             overflow: visible;
+            transition: transform 0.5s ease;
         }
 
         .journey-roadmap-canvas.ascending-order .journey-winding-svg {
             transform: scaleY(-1);
             transform-origin: center;
-        }
-
-        .road-path-progress-glow {
-            transition: stroke-dashoffset 0.08s linear;
         }
 
         /* Stages Container */
@@ -1163,26 +1014,22 @@
             flex-direction: column;
             gap: 5.5rem;
             position: relative;
-            z-index: 3;
-            transform-style: preserve-3d;
-            transition: gap 0.35s ease;
+            z-index: 2;
+            transition: all 0.5s ease;
         }
 
         .journey-stages-container.ascending-order {
             flex-direction: column-reverse;
         }
 
-        /* Individual 3D Stage Row (Orbits around Y-axis on scroll) */
+        /* Individual Stage Row */
         .journey-stage-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: relative;
             width: 100%;
-            min-height: 295px;
-            transform-style: preserve-3d;
-            will-change: transform, opacity;
-            transition: opacity 0.25s ease-out;
+            min-height: 290px;
         }
 
         /* Left-Right Alternation */
@@ -1194,30 +1041,26 @@
             flex-direction: row-reverse;
         }
 
-        /* Card Column (Kept Forward-Facing for Readability) */
+        /* Card Column */
         .stage-card-wrapper {
-            width: 47%;
-            max-width: 470px;
+            width: 48%;
+            max-width: 480px;
             position: relative;
-            z-index: 5;
-            transform-style: preserve-3d;
-            will-change: transform;
+            z-index: 3;
         }
 
         /* 3D Platform Column */
         .stage-podium-wrapper {
-            width: 47%;
-            max-width: 470px;
+            width: 48%;
+            max-width: 480px;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            z-index: 4;
-            transform-style: preserve-3d;
-            will-change: transform;
+            z-index: 3;
         }
 
-        /* Dotted Connector Line linking card, platform & spiral */
+        /* Dotted Connector Line */
         .stage-dotted-connector {
             position: absolute;
             top: 50%;
@@ -1226,7 +1069,6 @@
             z-index: 2;
             pointer-events: none;
             transform: translateY(-50%);
-            transition: border-color 0.35s ease, opacity 0.35s ease;
         }
 
         .align-card-left .stage-dotted-connector {
@@ -1237,10 +1079,6 @@
         .align-card-right .stage-dotted-connector {
             right: 46%;
             width: 14%;
-        }
-
-        .is-stage-active .stage-dotted-connector {
-            border-top-color: #64748B;
         }
 
         /* Glowing Pin on Platform Edge */
@@ -1269,41 +1107,38 @@
             50% { transform: scale(1.35); opacity: 1; }
         }
 
-        /* 3D Round Pedestal / Floating Island Unit */
+        /* 3D Round Pedestal / Cylinder Platform */
         .pedestal-3d-unit {
             position: relative;
-            width: 325px;
-            height: 235px;
+            width: 320px;
+            height: 230px;
             display: flex;
             justify-content: center;
             align-items: center;
-            transform-style: preserve-3d;
-            will-change: transform;
         }
 
         /* Ambient Floor Drop Shadow */
         .pedestal-ambient-shadow {
             position: absolute;
-            bottom: -16px;
-            width: 295px;
-            height: 74px;
+            bottom: -15px;
+            width: 290px;
+            height: 70px;
             border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0) 72%);
+            background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
             z-index: 1;
             pointer-events: none;
             transition: all 0.4s ease;
         }
 
-        /* 3D Extruded Cylinder with Beveled Layers & Depth */
+        /* 3D Extruded Cylinder with Beveled Layers */
         .pedestal-3d-cylinder {
             position: absolute;
             bottom: 6px;
-            width: 290px;
-            height: 100px;
+            width: 285px;
+            height: 98px;
             border-radius: 50%;
             z-index: 2;
-            transform: translateZ(-8px);
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         /* Top rim reflection highlight */
@@ -1315,7 +1150,7 @@
             right: 10px;
             height: 40px;
             border-radius: 50%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 100%);
             pointer-events: none;
         }
 
@@ -1326,7 +1161,7 @@
                 0 4px 0 #1D4ED8,
                 0 8px 0 #1E40AF,
                 0 14px 0 #1E3A8A,
-                0 22px 32px rgba(30, 58, 138, 0.42);
+                0 22px 30px rgba(30, 58, 138, 0.42);
         }
 
         .podium-teal .pedestal-3d-cylinder {
@@ -1335,7 +1170,7 @@
                 0 4px 0 #0F766E,
                 0 8px 0 #115E59,
                 0 14px 0 #134E4A,
-                0 22px 32px rgba(17, 94, 89, 0.42);
+                0 22px 30px rgba(17, 94, 89, 0.42);
         }
 
         .podium-purple .pedestal-3d-cylinder {
@@ -1344,7 +1179,7 @@
                 0 4px 0 #6D28D9,
                 0 8px 0 #5B21B6,
                 0 14px 0 #4C1D95,
-                0 22px 32px rgba(91, 33, 182, 0.42);
+                0 22px 30px rgba(91, 33, 182, 0.42);
         }
 
         .podium-orange .pedestal-3d-cylinder {
@@ -1353,7 +1188,7 @@
                 0 4px 0 #C2410C,
                 0 8px 0 #9A3412,
                 0 14px 0 #7C2D12,
-                0 22px 32px rgba(154, 52, 18, 0.42);
+                0 22px 30px rgba(154, 52, 18, 0.42);
         }
 
         .podium-coral .pedestal-3d-cylinder {
@@ -1362,7 +1197,7 @@
                 0 4px 0 #BE123C,
                 0 8px 0 #9F1239,
                 0 14px 0 #881337,
-                0 22px 32px rgba(159, 18, 57, 0.42);
+                0 22px 30px rgba(159, 18, 57, 0.42);
         }
 
         .podium-indigo .pedestal-3d-cylinder {
@@ -1371,10 +1206,10 @@
                 0 4px 0 #4338CA,
                 0 8px 0 #3730A3,
                 0 14px 0 #312E81,
-                0 22px 32px rgba(55, 48, 163, 0.42);
+                0 22px 30px rgba(55, 48, 163, 0.42);
         }
 
-        /* Floating 3D Illustration Frame (Independent rotation + gentle float) */
+        /* Floating 3D Illustration Frame */
         .pedestal-illustration-frame {
             position: relative;
             z-index: 4;
@@ -1382,17 +1217,14 @@
             height: 185px;
             border-radius: 1.25rem;
             overflow: hidden;
-            margin-bottom: 32px;
+            margin-bottom: 30px;
             background: #FFFFFF;
-            border: 2px solid rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.9);
             box-shadow: 
-                0 22px 38px -10px rgba(15, 23, 42, 0.24),
-                0 6px 12px rgba(15, 23, 42, 0.08);
-            transform: translateZ(26px);
-            transform-style: preserve-3d;
-            transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-            animation: floatIllustration3D 4.5s ease-in-out infinite;
-            will-change: transform;
+                0 20px 35px -10px rgba(15, 23, 42, 0.22),
+                0 4px 10px rgba(15, 23, 42, 0.08);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: floatIllustration 4.5s ease-in-out infinite;
         }
 
         .stage-theme-blue .pedestal-illustration-frame { animation-delay: 0s; }
@@ -1402,9 +1234,9 @@
         .stage-theme-coral .pedestal-illustration-frame { animation-delay: 3s; }
         .stage-theme-indigo .pedestal-illustration-frame { animation-delay: 3.75s; }
 
-        @keyframes floatIllustration3D {
-            0%, 100% { transform: translateZ(26px) translateY(0px) rotateY(0deg); }
-            50% { transform: translateZ(34px) translateY(-10px) rotateY(3.5deg); }
+        @keyframes floatIllustration {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
         }
 
         .pedestal-3d-image {
@@ -1415,35 +1247,16 @@
             transition: transform 0.4s ease;
         }
 
-        /* Active Stage Glow & Prominence */
-        .is-stage-active .pedestal-illustration-frame {
-            box-shadow: 
-                0 28px 50px -10px rgba(15, 23, 42, 0.3),
-                0 0 28px rgba(59, 130, 246, 0.22);
-        }
-        .stage-theme-teal.is-stage-active .pedestal-illustration-frame {
-            box-shadow: 0 28px 50px -10px rgba(13, 148, 136, 0.28), 0 0 28px rgba(45, 212, 191, 0.28);
-        }
-        .stage-theme-purple.is-stage-active .pedestal-illustration-frame {
-            box-shadow: 0 28px 50px -10px rgba(124, 58, 237, 0.28), 0 0 28px rgba(167, 139, 250, 0.28);
-        }
-        .stage-theme-orange.is-stage-active .pedestal-illustration-frame {
-            box-shadow: 0 28px 50px -10px rgba(234, 88, 12, 0.28), 0 0 28px rgba(251, 146, 60, 0.28);
-        }
-        .stage-theme-coral.is-stage-active .pedestal-illustration-frame {
-            box-shadow: 0 28px 50px -10px rgba(225, 29, 72, 0.28), 0 0 28px rgba(251, 113, 133, 0.28);
-        }
-        .stage-theme-indigo.is-stage-active .pedestal-illustration-frame {
-            box-shadow: 0 28px 50px -10px rgba(79, 70, 229, 0.28), 0 0 28px rgba(129, 140, 248, 0.28);
-        }
-
         /* Hover Interaction on Platform */
         .pedestal-3d-unit:hover .pedestal-illustration-frame {
-            transform: translateZ(42px) translateY(-14px) scale(1.05);
+            transform: translateY(-18px) scale(1.05);
+            box-shadow: 
+                0 28px 45px -12px rgba(15, 23, 42, 0.28),
+                0 8px 16px rgba(15, 23, 42, 0.1);
         }
 
         .pedestal-3d-unit:hover .pedestal-3d-cylinder {
-            transform: translateZ(-4px) translateY(-4px);
+            transform: translateY(-4px);
         }
 
         .pedestal-3d-unit:hover .pedestal-ambient-shadow {
@@ -1462,29 +1275,16 @@
             box-shadow: 
                 0 22px 38px -10px rgba(15, 23, 42, 0.08),
                 0 2px 6px rgba(15, 23, 42, 0.04);
-            transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             position: relative;
         }
-
-        .is-stage-active .stage-floating-card {
-            background: #FFFFFF;
-            box-shadow: 
-                0 30px 55px -12px rgba(15, 23, 42, 0.14),
-                0 8px 20px rgba(15, 23, 42, 0.06);
-        }
-
-        .stage-theme-blue.is-stage-active .stage-floating-card { border-color: rgba(59, 130, 246, 0.45); }
-        .stage-theme-teal.is-stage-active .stage-floating-card { border-color: rgba(20, 184, 166, 0.45); }
-        .stage-theme-purple.is-stage-active .stage-floating-card { border-color: rgba(139, 92, 246, 0.45); }
-        .stage-theme-orange.is-stage-active .stage-floating-card { border-color: rgba(249, 115, 22, 0.45); }
-        .stage-theme-coral.is-stage-active .stage-floating-card { border-color: rgba(244, 63, 94, 0.45); }
-        .stage-theme-indigo.is-stage-active .stage-floating-card { border-color: rgba(99, 102, 241, 0.45); }
 
         .stage-floating-card:hover {
             transform: translateY(-6px);
             box-shadow: 
                 0 30px 50px -12px rgba(15, 23, 42, 0.14),
                 0 8px 18px rgba(15, 23, 42, 0.06);
+            border-color: #CBD5E1;
         }
 
         /* Card Top Header */
@@ -1510,11 +1310,6 @@
             letter-spacing: -0.02em;
             position: relative;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .is-stage-active .stage-number-orb {
-            transform: scale(1.08);
         }
 
         .stage-number-orb::before {
@@ -1600,7 +1395,7 @@
         .journey-bottom-cta {
             margin-top: 5rem;
             position: relative;
-            z-index: 4;
+            z-index: 3;
         }
 
         .journey-cta-box {
@@ -1630,29 +1425,20 @@
 
         /* Responsive Breakpoints */
         @media (max-width: 992px) {
+            .journey-winding-svg,
             .stage-dotted-connector {
                 display: none !important;
             }
 
-            .helix-3d-axis-wrap {
-                opacity: 0.45;
-                width: 140px;
-                margin-left: -70px;
-            }
-
-            .journey-winding-svg {
-                opacity: 0.38;
-            }
-
             .journey-stages-container {
-                gap: 3.75rem;
+                gap: 4rem;
             }
 
             .journey-stage-row,
             .journey-stage-row.align-card-left,
             .journey-stage-row.align-card-right {
                 flex-direction: column !important;
-                gap: 1.75rem;
+                gap: 2rem;
                 align-items: center;
             }
 
@@ -1691,22 +1477,6 @@
         @media (max-width: 640px) {
             #sec-included {
                 padding: 3.5rem 0 4rem;
-            }
-
-            .spiral-hud-bar {
-                top: 66px;
-                padding: 0.35rem 0.65rem;
-                gap: 0.35rem;
-            }
-
-            .spiral-hud-btn {
-                padding: 0.25rem 0.42rem;
-                font-size: 0.68rem;
-                min-height: 30px;
-            }
-
-            .spiral-hud-btn .hud-label-text {
-                display: none;
             }
 
             .stage-floating-card {
@@ -1780,14 +1550,6 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
-            }
-            .journey-stage-row,
-            .stage-card-wrapper,
-            .stage-podium-wrapper,
-            .pedestal-3d-unit,
-            .helix-3d-rotor {
-                transform: none !important;
-                opacity: 1 !important;
             }
         }
     
@@ -3206,20 +2968,19 @@
         <div class="portal-bottom-blend"></div>
     </section>
 
-    <!-- SECTION: 3D SCROLL-DRIVEN SPIRAL / HELIX CAREER JOURNEY (DELIVERABLES) -->
+    <!-- SECTION: 3D WINDING ROAD CAREER JOURNEY (DELIVERABLES) -->
     <section id="sec-included" class="sec-padding sec-bg-slate">
-        <!-- Ambient background soft lighting with subtle parallax -->
-        <div class="journey-ambient-glow glow-1" data-parallax-speed="0.06"></div>
-        <div class="journey-ambient-glow glow-2" data-parallax-speed="-0.05"></div>
-        <div class="journey-ambient-glow glow-3" data-parallax-speed="0.08"></div>
-        <div class="journey-ambient-glow glow-4" data-parallax-speed="-0.04"></div>
+        <!-- Ambient background soft lighting -->
+        <div class="journey-ambient-glow glow-1"></div>
+        <div class="journey-ambient-glow glow-2"></div>
+        <div class="journey-ambient-glow glow-3"></div>
 
         <div class="container" style="position: relative; z-index: 2;">
             <div class="sec-header">
                 <span class="sec-tag">Student Guidance Pathway</span>
                 <h2 class="sec-title">What Is Included in Your Guidance Session</h2>
                 <p class="sec-subtitle">
-                    A continuous, 6-stage 3D spiral roadmap engineered to transform career confusion into total academic and professional certainty as you scroll.
+                    A continuous, 6-stage structured roadmap engineered to transform career confusion into total academic and professional certainty.
                 </p>
 
                 <!-- 3D Mascot Navigator Badge -->
@@ -3227,7 +2988,7 @@
                     <img src="assets/career-robot-mascot.png" alt="Knowletive AI Career Navigator" class="journey-mascot-img" width="1024" height="1024" loading="lazy" decoding="async">
                     <div class="journey-mascot-text">
                         <strong>Meet Your Career Navigator Robot</strong>
-                        Scroll to explore the 3D helix &bull; Zero guesswork &bull; 100% data-backed
+                        Guided assessment &bull; Zero guesswork &bull; 100% data-backed
                     </div>
                 </div>
     
@@ -3243,33 +3004,14 @@
                         <span>Mountain Ascent (01 at Base)</span>
                     </button>
                 </div>
-
-                <!-- Sticky Scroll-Synchronized Spiral Stage HUD -->
-                <div class="spiral-hud-bar" id="spiralHudBar" aria-label="3D Career Journey Stage Progress">
-                    <div class="spiral-hud-dots">
-                        <button type="button" class="spiral-hud-btn is-active" data-jump-stage="1">01 <span class="hud-label-text">Report</span></button>
-                        <button type="button" class="spiral-hud-btn" data-jump-stage="2">02 <span class="hud-label-text">Session</span></button>
-                        <button type="button" class="spiral-hud-btn" data-jump-stage="3">03 <span class="hud-label-text">Matrix</span></button>
-                        <button type="button" class="spiral-hud-btn" data-jump-stage="4">04 <span class="hud-label-text">Exams</span></button>
-                        <button type="button" class="spiral-hud-btn" data-jump-stage="5">05 <span class="hud-label-text">Blueprint</span></button>
-                        <button type="button" class="spiral-hud-btn" data-jump-stage="6">06 <span class="hud-label-text">Desk</span></button>
-                    </div>
-                    <span class="spiral-hud-pct" id="spiralProgressPct">0%</span>
-                </div>
             </div>
 
-            <!-- 3D Scroll-Driven Spiral Roadmap Canvas -->
+            <!-- 3D Winding Roadmap Main Canvas -->
             <div class="journey-roadmap-canvas" id="journeyRoadmap">
-                <!-- True CSS 3D Central Rotating Helix Axis & Staircase Rungs -->
-                <div class="helix-3d-axis-wrap" id="helix3dAxis" aria-hidden="true">
-                    <div class="helix-3d-spine-core"></div>
-                    <div class="helix-3d-rotor" id="helix3dRotor"></div>
-                </div>
-
-                <!-- Dynamic 3D-Projected Twisting SVG Spiral Ribbon -->
-                <svg class="journey-winding-svg" id="journeySpiralSvg" viewBox="0 0 1000 2400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <!-- SVG Continuous Winding S-Road Ribbon -->
+                <svg class="journey-winding-svg" viewBox="0 0 1000 2400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
                     <defs>
-                        <!-- 3D Road Extrusion Multi-stop Pastel Gradient -->
+                        <!-- 3D Road Extrusion Multi-stop Gradient -->
                         <linearGradient id="roadGradientCurb" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#3B82F6" />
                             <stop offset="18%" stop-color="#2563EB" />
@@ -3284,15 +3026,6 @@
                             <stop offset="100%" stop-color="#4F46E5" />
                         </linearGradient>
 
-                        <!-- Progressive Active Energy Glow Gradient -->
-                        <linearGradient id="spiralActiveGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#60A5FA" />
-                            <stop offset="25%" stop-color="#2DD4BF" />
-                            <stop offset="50%" stop-color="#A78BFA" />
-                            <stop offset="75%" stop-color="#FB923C" />
-                            <stop offset="100%" stop-color="#818CF8" />
-                        </linearGradient>
-
                         <!-- Soft Road Drop Shadow -->
                         <filter id="roadShadowFilter" x="-10%" y="-5%" width="120%" height="110%" filterUnits="userSpaceOnUse">
                             <feGaussianBlur stdDeviation="16" result="blur" />
@@ -3301,27 +3034,23 @@
                     </defs>
 
                     <!-- Path 1: Deep Floor Ambient Shadow -->
-                    <path id="roadPathShadow" class="road-path-shadow" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                    <path class="road-path-shadow" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
                           stroke="rgba(15, 23, 42, 0.12)" stroke-width="72" stroke-linecap="round" fill="none" filter="url(#roadShadowFilter)" />
 
                     <!-- Path 2: 3D Colored Side Curb Extrusion -->
-                    <path id="roadPathCurb" class="road-path-curb" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
-                          stroke="url(#roadGradientCurb)" stroke-width="56" stroke-linecap="round" fill="none" opacity="0.28" />
+                    <path class="road-path-curb" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                          stroke="url(#roadGradientCurb)" stroke-width="56" stroke-linecap="round" fill="none" />
 
                     <!-- Path 3: Inner Road Bevel Bedding -->
-                    <path id="roadPathBed" class="road-path-bed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                    <path class="road-path-bed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
                           stroke="#E2E8F0" stroke-width="46" stroke-linecap="round" fill="none" />
 
                     <!-- Path 4: Smooth Pure White Asphalt Surface -->
-                    <path id="roadPathSurface" class="road-path-surface" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                    <path class="road-path-surface" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
                           stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" fill="none" />
 
-                    <!-- Path 5: Scroll-Progressive Glowing Spiral Ribbon Reveal -->
-                    <path id="roadPathProgress" class="road-path-progress-glow" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
-                          stroke="url(#spiralActiveGlow)" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.92" />
-
-                    <!-- Path 6: Dashed Center Lane Divider -->
-                    <path id="roadPathDashed" class="road-path-dashed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
+                    <!-- Path 5: Dashed Center Lane Divider -->
+                    <path class="road-path-dashed" d="M 500,40 C 650,40 760,110 760,200 C 760,390 240,410 240,600 C 240,790 760,810 760,1000 C 760,1190 240,1210 240,1400 C 240,1590 760,1610 760,1800 C 760,1990 240,2010 240,2200 C 240,2290 350,2360 500,2360"
                           stroke="#94A3B8" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" fill="none" opacity="0.6" />
                 </svg>
 
@@ -4104,271 +3833,27 @@
     </script>
 
     <script>
-        // =========================================================================
-        // 3D SCROLL-DRIVEN SPIRAL / HELIX JOURNEY CONTROLLER
-        // Synchronized directly with native scroll progress (zero wheel hijacking)
-        // =========================================================================
-        (function () {
-            const section = document.getElementById('sec-included');
-            const roadmap = document.getElementById('journeyRoadmap');
+        // 3D Winding Roadmap Order Switcher (Normal Flow vs Mountain Ascent)
+        function switchJourneyOrder(mode) {
+            const canvas = document.getElementById('journeyRoadmap');
             const container = document.getElementById('stagesContainer');
-            const rotor = document.getElementById('helix3dRotor');
-            const spiralSvg = document.getElementById('journeySpiralSvg');
-            const progressPath = document.getElementById('roadPathProgress');
-            const hudPct = document.getElementById('spiralProgressPct');
-            const hudButtons = Array.from(document.querySelectorAll('.spiral-hud-btn'));
-            const glowEls = Array.from(document.querySelectorAll('#sec-included .journey-ambient-glow[data-parallax-speed]'));
-            const stageRows = Array.from(document.querySelectorAll('#stagesContainer .journey-stage-row'));
+            const btnDesc = document.getElementById('btnFlowDesc');
+            const btnAsc = document.getElementById('btnFlowAsc');
 
-            if (!section || !roadmap || !container || !stageRows.length) return;
+            if (!container || !canvas) return;
 
-            const prefersReducedMotion = () =>
-                window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            // 1. Build 24 3D Helical Staircase Rungs inside central Y-axis rotor
-            const RUNG_COLORS = ['#3B82F6', '#14B8A6', '#8B5CF6', '#F97316', '#F43F5E', '#6366F1'];
-            function buildHelixRungs() {
-                if (!rotor) return;
-                rotor.innerHTML = '';
-                const count = 24;
-                for (let i = 0; i < count; i++) {
-                    const rung = document.createElement('div');
-                    rung.className = 'helix-rung-3d';
-                    const topPct = (i / (count - 1)) * 100;
-                    const angleDeg = i * 24;
-                    const color = RUNG_COLORS[Math.min(5, Math.floor((i / count) * 6))];
-
-                    rung.style.top = `${topPct.toFixed(2)}%`;
-                    rung.style.transform = `rotateY(${angleDeg}deg) translateZ(18px)`;
-
-                    const orbLeft = document.createElement('span');
-                    orbLeft.className = 'helix-rung-orb';
-                    orbLeft.style.background = color;
-
-                    const bar = document.createElement('span');
-                    bar.className = 'helix-rung-bar';
-
-                    const orbRight = document.createElement('span');
-                    orbRight.className = 'helix-rung-orb';
-                    orbRight.style.background = color;
-
-                    rung.appendChild(orbLeft);
-                    rung.appendChild(bar);
-                    rung.appendChild(orbRight);
-                    rotor.appendChild(rung);
-                }
+            if (mode === 'reverse') {
+                container.classList.add('ascending-order');
+                canvas.classList.add('ascending-order');
+                if (btnAsc) btnAsc.classList.add('active');
+                if (btnDesc) btnDesc.classList.remove('active');
+            } else {
+                container.classList.remove('ascending-order');
+                canvas.classList.remove('ascending-order');
+                if (btnDesc) btnDesc.classList.add('active');
+                if (btnAsc) btnAsc.classList.remove('active');
             }
-            buildHelixRungs();
-
-            // 2. Measure progressive SVG spiral path length
-            let pathLength = 0;
-            if (progressPath && typeof progressPath.getTotalLength === 'function') {
-                pathLength = progressPath.getTotalLength();
-                progressPath.style.strokeDasharray = `${pathLength}`;
-                progressPath.style.strokeDashoffset = `${pathLength}`;
-            }
-
-            // State for smooth lerp convergence without auto-rotation
-            let isReversed = false;
-            let targetProgress = 0;
-            let smoothedProgress = 0;
-            let rafId = null;
-
-            function getOrderedRows() {
-                return isReversed ? [...stageRows].reverse() : stageRows;
-            }
-
-            function computeScrollProgress() {
-                const rect = roadmap.getBoundingClientRect();
-                const vh = window.innerHeight || 800;
-
-                // Start at 0% when Stage 01 centers in viewport; complete at 100% when Stage 06 reaches destination
-                const startTop = vh * 0.36;
-                const endTop = vh * 0.68 - rect.height;
-                const span = Math.max(1, startTop - endTop);
-                const raw = (startTop - rect.top) / span;
-                return Math.max(0, Math.min(1, raw));
-            }
-
-            function apply3DSpiralFrame(progress) {
-                const reduced = prefersReducedMotion();
-                const isMobile = window.innerWidth <= 992;
-                const ordered = getOrderedRows();
-                const activeFloat = progress * (ordered.length - 1);
-                const nearestIdx = Math.round(activeFloat);
-                const activeStageNum = ordered[nearestIdx]?.getAttribute('data-stage') || '1';
-
-                // Update HUD percentage and active stage button
-                const pctInt = Math.round(progress * 100);
-                if (hudPct) hudPct.textContent = `${pctInt}%`;
-                hudButtons.forEach(btn => {
-                    const isMatch = btn.getAttribute('data-jump-stage') === activeStageNum;
-                    btn.classList.toggle('is-active', isMatch);
-                });
-
-                if (reduced) {
-                    if (progressPath && pathLength) progressPath.style.strokeDashoffset = '0';
-                    stageRows.forEach(row => {
-                        row.classList.add('is-stage-active');
-                        row.style.opacity = '1';
-                        const card = row.querySelector('.stage-card-wrapper');
-                        const pod = row.querySelector('.stage-podium-wrapper');
-                        if (card) card.style.transform = '';
-                        if (pod) pod.style.transform = '';
-                    });
-                    if (rotor) rotor.style.transform = '';
-                    return;
-                }
-
-                // A. Central 3D Helix Y-axis Rotation (strictly driven by scroll)
-                if (rotor) {
-                    const helixAngle = -progress * 320;
-                    rotor.style.transform = `rotateY(${helixAngle.toFixed(2)}deg)`;
-                }
-
-                // B. Subtle 3D tilt & progressive path reveal on the SVG Spiral Ribbon
-                if (spiralSvg) {
-                    const twistDeg = Math.sin(progress * Math.PI * 2) * (isMobile ? 2 : 7);
-                    const baseScaleY = isReversed ? -1 : 1;
-                    spiralSvg.style.transform = `scaleY(${baseScaleY}) rotateY(${twistDeg.toFixed(2)}deg)`;
-                }
-                if (progressPath && pathLength) {
-                    const revealRatio = Math.min(1, 0.06 + progress * 0.94);
-                    progressPath.style.strokeDashoffset = `${(pathLength * (1 - revealRatio)).toFixed(1)}`;
-                }
-
-                // C. Background Ambient Glow Parallax
-                const secRect = section.getBoundingClientRect();
-                const secCenterOffset = (secRect.top + secRect.height * 0.5) - (window.innerHeight * 0.5);
-                glowEls.forEach(glow => {
-                    const speed = parseFloat(glow.getAttribute('data-parallax-speed') || '0.05');
-                    glow.style.transform = `translate3d(0, ${(secCenterOffset * speed).toFixed(1)}px, 0)`;
-                });
-
-                // D. Transform Each Stage Platform & Forward-Facing Card in 3D Spiral Space
-                ordered.forEach((row, vIdx) => {
-                    const delta = vIdx - activeFloat;
-                    const absDelta = Math.abs(delta);
-                    const isActive = absDelta < 0.52;
-                    row.classList.toggle('is-stage-active', isActive);
-
-                    const cardWrap = row.querySelector('.stage-card-wrapper');
-                    const podiumWrap = row.querySelector('.stage-podium-wrapper');
-                    const pedestalUnit = row.querySelector('.pedestal-3d-unit');
-
-                    if (isMobile) {
-                        // Mobile: keep 3D spiral depth with gentler rotation & zero horizontal overflow
-                        const zDepth = Math.cos(Math.min(absDelta, 1.65) * 1.65) * 42;
-                        const scale = 0.95 + Math.max(0, 1 - absDelta * 0.65) * 0.06;
-                        const opacity = 0.72 + Math.max(0, 1 - absDelta * 0.55) * 0.28;
-                        const podRotY = Math.max(-10, Math.min(10, delta * 8));
-                        const cardRotY = Math.max(-2.5, Math.min(2.5, -delta * 1.5));
-
-                        row.style.opacity = opacity.toFixed(3);
-                        row.style.zIndex = String(Math.round(100 - absDelta * 15));
-
-                        if (cardWrap) {
-                            cardWrap.style.transform = `translate3d(0, 0, ${(zDepth * 0.7).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-                        }
-                        if (podiumWrap) {
-                            podiumWrap.style.transform = `translate3d(0, 0, ${zDepth.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-                        }
-                        if (pedestalUnit) {
-                            pedestalUnit.style.transform = `rotateY(${podRotY.toFixed(2)}deg) rotateX(6deg)`;
-                        }
-                    } else {
-                        // Desktop: Full 3D Spiral / Helix Depth Orbit
-                        const zDepth = Math.cos(Math.min(absDelta, 1.72) * 1.72) * 108;
-                        const scale = 0.90 + Math.max(0, 1 - absDelta * 0.62) * 0.14;
-                        const opacity = 0.58 + Math.max(0, 1 - absDelta * 0.52) * 0.42;
-
-                        // Keep card text crisp & facing forward (<= ±5deg)
-                        const cardRotY = Math.max(-5, Math.min(5, -delta * 3.5));
-                        const cardShiftX = Math.sin(delta * 0.85) * 16;
-
-                        // Platform orbits dramatically around central spiral axis
-                        const podRotY = Math.max(-28, Math.min(28, delta * 20));
-                        const podRotX = 8 + Math.min(absDelta, 1.5) * 4;
-                        const podShiftX = Math.sin(delta * 0.85) * -28;
-
-                        row.style.opacity = opacity.toFixed(3);
-                        row.style.zIndex = String(Math.round(100 - absDelta * 15));
-
-                        if (cardWrap) {
-                            cardWrap.style.transform = `translate3d(${cardShiftX.toFixed(1)}px, 0, ${(zDepth * 0.85).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-                        }
-                        if (podiumWrap) {
-                            podiumWrap.style.transform = `translate3d(${podShiftX.toFixed(1)}px, 0, ${zDepth.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-                        }
-                        if (pedestalUnit) {
-                            pedestalUnit.style.transform = `rotateY(${podRotY.toFixed(2)}deg) rotateX(${podRotX.toFixed(2)}deg)`;
-                        }
-                    }
-                });
-            }
-
-            function renderLoop() {
-                targetProgress = computeScrollProgress();
-                const diff = targetProgress - smoothedProgress;
-
-                if (Math.abs(diff) > 0.0005) {
-                    smoothedProgress += diff * 0.16;
-                    apply3DSpiralFrame(smoothedProgress);
-                    rafId = requestAnimationFrame(renderLoop);
-                } else {
-                    smoothedProgress = targetProgress;
-                    apply3DSpiralFrame(smoothedProgress);
-                    rafId = null; // Stop loop cleanly when user stops scrolling
-                }
-            }
-
-            function requestSpiralTick() {
-                if (!rafId) {
-                    rafId = requestAnimationFrame(renderLoop);
-                }
-            }
-
-            // Passive scroll & resize listeners (zero scroll hijacking)
-            window.addEventListener('scroll', requestSpiralTick, { passive: true });
-            window.addEventListener('resize', requestSpiralTick, { passive: true });
-
-            // HUD Stage Jump Buttons
-            hudButtons.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const targetStage = this.getAttribute('data-jump-stage');
-                    const targetRow = stageRows.find(r => r.getAttribute('data-stage') === targetStage);
-                    if (targetRow) {
-                        const top = targetRow.getBoundingClientRect().top + window.scrollY - (window.innerHeight * 0.25);
-                        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-                    }
-                });
-            });
-
-            // Expose Order Switcher (Normal Flow vs Mountain Ascent)
-            window.switchJourneyOrder = function (mode) {
-                const btnDesc = document.getElementById('btnFlowDesc');
-                const btnAsc = document.getElementById('btnFlowAsc');
-
-                if (mode === 'reverse') {
-                    isReversed = true;
-                    container.classList.add('ascending-order');
-                    roadmap.classList.add('ascending-order');
-                    if (btnAsc) btnAsc.classList.add('active');
-                    if (btnDesc) btnDesc.classList.remove('active');
-                } else {
-                    isReversed = false;
-                    container.classList.remove('ascending-order');
-                    roadmap.classList.remove('ascending-order');
-                    if (btnDesc) btnDesc.classList.add('active');
-                    if (btnAsc) btnAsc.classList.remove('active');
-                }
-                requestSpiralTick();
-            };
-
-            // Initial paint aligned with current scroll position
-            smoothedProgress = computeScrollProgress();
-            apply3DSpiralFrame(smoothedProgress);
-        })();
+        }
     </script>
     
     <!-- Floating 3D Career Counselor Robot Companion (Smooth 60FPS Cursor Glide) -->
