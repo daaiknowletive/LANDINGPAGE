@@ -1053,26 +1053,29 @@
             text-align: center;
         }
 
-        /* 3D Spiral Roadmap Canvas Wrapper (No nested perspective flattening) */
+        /* 3D Spiral Roadmap Canvas Wrapper */
         .journey-roadmap-canvas {
             position: relative;
             max-width: 1080px;
             margin: 3.5rem auto 0;
             z-index: 2;
+            perspective: 1450px;
+            perspective-origin: 50% 45%;
+            transform-style: preserve-3d;
         }
 
         /* Central 3D Helix Axis & Rotating Spiral Staircase Rungs */
         .helix-3d-axis-wrap {
             position: absolute;
-            top: 30px;
-            bottom: 30px;
+            top: 40px;
+            bottom: 40px;
             left: 50%;
-            width: 260px;
-            margin-left: -130px;
+            width: 240px;
+            margin-left: -120px;
             pointer-events: none;
-            z-index: 2;
-            perspective: 1100px;
-            perspective-origin: 50% 50%;
+            z-index: 1;
+            perspective: 1200px;
+            transform-style: preserve-3d;
         }
 
         .helix-3d-spine-core {
@@ -1080,33 +1083,32 @@
             top: 0;
             bottom: 0;
             left: 50%;
-            width: 5px;
-            margin-left: -2.5px;
+            width: 4px;
+            margin-left: -2px;
             border-radius: 9999px;
             background: linear-gradient(180deg,
-                rgba(59, 130, 246, 0.45) 0%,
-                rgba(20, 184, 166, 0.55) 20%,
-                rgba(139, 92, 246, 0.55) 45%,
-                rgba(249, 115, 22, 0.55) 70%,
-                rgba(244, 63, 94, 0.55) 85%,
-                rgba(79, 70, 229, 0.5) 100%);
-            box-shadow: 0 0 22px rgba(59, 130, 246, 0.35);
+                rgba(59, 130, 246, 0.35) 0%,
+                rgba(20, 184, 166, 0.45) 20%,
+                rgba(139, 92, 246, 0.45) 45%,
+                rgba(249, 115, 22, 0.45) 70%,
+                rgba(244, 63, 94, 0.45) 85%,
+                rgba(79, 70, 229, 0.4) 100%);
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.25);
         }
 
         .helix-3d-rotor {
             position: absolute;
             inset: 0;
             transform-style: preserve-3d;
-            transform-origin: center center;
             will-change: transform;
         }
 
         .helix-rung-3d {
             position: absolute;
             left: 50%;
-            width: 170px;
-            height: 18px;
-            margin-left: -85px;
+            width: 150px;
+            height: 16px;
+            margin-left: -75px;
             border-radius: 9999px;
             transform-style: preserve-3d;
             backface-visibility: visible;
@@ -1114,7 +1116,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 0 4px;
-            opacity: 0.85;
+            opacity: 0.72;
         }
 
         .helix-rung-bar {
@@ -1202,7 +1204,7 @@
             will-change: transform;
         }
 
-        /* 3D Platform Column (Dedicated 3D perspective for drill Y-axis rotation) */
+        /* 3D Platform Column */
         .stage-podium-wrapper {
             width: 47%;
             max-width: 470px;
@@ -1211,8 +1213,7 @@
             align-items: center;
             position: relative;
             z-index: 4;
-            perspective: 1100px;
-            perspective-origin: 50% 50%;
+            transform-style: preserve-3d;
             will-change: transform;
         }
 
@@ -1277,8 +1278,6 @@
             justify-content: center;
             align-items: center;
             transform-style: preserve-3d;
-            transform-origin: center center;
-            backface-visibility: visible;
             will-change: transform;
         }
 
@@ -1404,8 +1403,8 @@
         .stage-theme-indigo .pedestal-illustration-frame { animation-delay: 3.75s; }
 
         @keyframes floatIllustration3D {
-            0%, 100% { transform: translateZ(26px) translateY(0px); }
-            50% { transform: translateZ(26px) translateY(-7px); }
+            0%, 100% { transform: translateZ(26px) translateY(0px) rotateY(0deg); }
+            50% { transform: translateZ(34px) translateY(-10px) rotateY(3.5deg); }
         }
 
         .pedestal-3d-image {
@@ -4106,8 +4105,8 @@
 
     <script>
         // =========================================================================
-        // 3D SCROLL-DRIVEN DRILL & SPIRAL HELIX JOURNEY CONTROLLER
-        // Continuous Y-axis drill spin directly proportional to scroll position
+        // 3D SCROLL-DRIVEN SPIRAL / HELIX JOURNEY CONTROLLER
+        // Synchronized directly with native scroll progress (zero wheel hijacking)
         // =========================================================================
         (function () {
             const section = document.getElementById('sec-included');
@@ -4126,7 +4125,7 @@
             const prefersReducedMotion = () =>
                 window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // 1. Build 24 3D Helical Staircase Rungs inside central Y-axis drill rotor
+            // 1. Build 24 3D Helical Staircase Rungs inside central Y-axis rotor
             const RUNG_COLORS = ['#3B82F6', '#14B8A6', '#8B5CF6', '#F97316', '#F43F5E', '#6366F1'];
             function buildHelixRungs() {
                 if (!rotor) return;
@@ -4136,11 +4135,11 @@
                     const rung = document.createElement('div');
                     rung.className = 'helix-rung-3d';
                     const topPct = (i / (count - 1)) * 100;
-                    const angleDeg = i * 28;
+                    const angleDeg = i * 24;
                     const color = RUNG_COLORS[Math.min(5, Math.floor((i / count) * 6))];
 
                     rung.style.top = `${topPct.toFixed(2)}%`;
-                    rung.style.transform = `rotateY(${angleDeg}deg) translateZ(20px)`;
+                    rung.style.transform = `rotateY(${angleDeg}deg) translateZ(18px)`;
 
                     const orbLeft = document.createElement('span');
                     orbLeft.className = 'helix-rung-orb';
@@ -4169,62 +4168,37 @@
                 progressPath.style.strokeDashoffset = `${pathLength}`;
             }
 
-            // 3. Cached document coordinates for zero-reflow 60fps scroll damping
+            // State for smooth lerp convergence without auto-rotation
             let isReversed = false;
-            let cachedRoadmapTop = 0;
-            let cachedRoadmapHeight = 1;
-            let cachedSecTop = 0;
-            let cachedSecHeight = 1;
-            const stageCenterScrollYs = new Map();
-
-            let targetScrollY = window.scrollY || window.pageYOffset || 0;
-            let smoothedScrollY = targetScrollY;
+            let targetProgress = 0;
+            let smoothedProgress = 0;
             let rafId = null;
 
             function getOrderedRows() {
                 return isReversed ? [...stageRows].reverse() : stageRows;
             }
 
-            function measureLayoutMetrics() {
-                const currentScroll = window.scrollY || window.pageYOffset || 0;
+            function computeScrollProgress() {
+                const rect = roadmap.getBoundingClientRect();
                 const vh = window.innerHeight || 800;
 
-                const rmRect = roadmap.getBoundingClientRect();
-                cachedRoadmapTop = rmRect.top + currentScroll;
-                cachedRoadmapHeight = Math.max(1, rmRect.height);
-
-                const secRect = section.getBoundingClientRect();
-                cachedSecTop = secRect.top + currentScroll;
-                cachedSecHeight = Math.max(1, secRect.height);
-
-                stageRows.forEach(row => {
-                    const rRect = row.getBoundingClientRect();
-                    const rowCenterDocY = rRect.top + currentScroll + (rRect.height * 0.5);
-                    stageCenterScrollYs.set(row, rowCenterDocY - (vh * 0.5));
-                });
-            }
-
-            function computeProgressFromScrollY(scrollYVal) {
-                const vh = window.innerHeight || 800;
-                const rmTopInViewport = cachedRoadmapTop - scrollYVal;
+                // Start at 0% when Stage 01 centers in viewport; complete at 100% when Stage 06 reaches destination
                 const startTop = vh * 0.36;
-                const endTop = vh * 0.68 - cachedRoadmapHeight;
+                const endTop = vh * 0.68 - rect.height;
                 const span = Math.max(1, startTop - endTop);
-                const raw = (startTop - rmTopInViewport) / span;
+                const raw = (startTop - rect.top) / span;
                 return Math.max(0, Math.min(1, raw));
             }
 
-            function apply3DSpiralFrame(scrollYVal) {
+            function apply3DSpiralFrame(progress) {
                 const reduced = prefersReducedMotion();
                 const isMobile = window.innerWidth <= 992;
-                const vh = window.innerHeight || 800;
-                const progress = computeProgressFromScrollY(scrollYVal);
                 const ordered = getOrderedRows();
                 const activeFloat = progress * (ordered.length - 1);
                 const nearestIdx = Math.round(activeFloat);
                 const activeStageNum = ordered[nearestIdx]?.getAttribute('data-stage') || '1';
 
-                // Update HUD percentage and active stage pill
+                // Update HUD percentage and active stage button
                 const pctInt = Math.round(progress * 100);
                 if (hudPct) hudPct.textContent = `${pctInt}%`;
                 hudButtons.forEach(btn => {
@@ -4239,26 +4213,22 @@
                         row.style.opacity = '1';
                         const card = row.querySelector('.stage-card-wrapper');
                         const pod = row.querySelector('.stage-podium-wrapper');
-                        const unit = row.querySelector('.pedestal-3d-unit');
                         if (card) card.style.transform = '';
                         if (pod) pod.style.transform = '';
-                        if (unit) unit.style.transform = '';
                     });
                     if (rotor) rotor.style.transform = '';
                     return;
                 }
 
-                // A. Continuous Drill Y-Axis Rotation on Central 3D Helix Spine
-                // Scrolling down -> clockwise (-deg); scrolling up -> reverse (+deg)
+                // A. Central 3D Helix Y-axis Rotation (strictly driven by scroll)
                 if (rotor) {
-                    const drillSpeed = isMobile ? 0.45 : 0.62;
-                    const helixSpinDeg = -(scrollYVal * drillSpeed);
-                    rotor.style.transform = `rotateY(${helixSpinDeg.toFixed(2)}deg)`;
+                    const helixAngle = -progress * 320;
+                    rotor.style.transform = `rotateY(${helixAngle.toFixed(2)}deg)`;
                 }
 
-                // B. Progressive SVG Spiral Reveal & 3D Ribbon Twist
+                // B. Subtle 3D tilt & progressive path reveal on the SVG Spiral Ribbon
                 if (spiralSvg) {
-                    const twistDeg = Math.sin(scrollYVal * 0.004) * (isMobile ? 2 : 6);
+                    const twistDeg = Math.sin(progress * Math.PI * 2) * (isMobile ? 2 : 7);
                     const baseScaleY = isReversed ? -1 : 1;
                     spiralSvg.style.transform = `scaleY(${baseScaleY}) rotateY(${twistDeg.toFixed(2)}deg)`;
                 }
@@ -4268,15 +4238,14 @@
                 }
 
                 // C. Background Ambient Glow Parallax
-                const secCenterOffset = ((cachedSecTop - scrollYVal) + cachedSecHeight * 0.5) - (vh * 0.5);
+                const secRect = section.getBoundingClientRect();
+                const secCenterOffset = (secRect.top + secRect.height * 0.5) - (window.innerHeight * 0.5);
                 glowEls.forEach(glow => {
                     const speed = parseFloat(glow.getAttribute('data-parallax-speed') || '0.05');
                     glow.style.transform = `translate3d(0, ${(secCenterOffset * speed).toFixed(1)}px, 0)`;
                 });
 
-                // D. Continuous Scroll-Driven Drill Rotation & 3D Depth per Stage
-                const podiumSpinRate = isMobile ? 0.32 : 0.46; // Continuous degrees per scrolled pixel
-
+                // D. Transform Each Stage Platform & Forward-Facing Card in 3D Spiral Space
                 ordered.forEach((row, vIdx) => {
                     const delta = vIdx - activeFloat;
                     const absDelta = Math.abs(delta);
@@ -4286,91 +4255,82 @@
                     const cardWrap = row.querySelector('.stage-card-wrapper');
                     const podiumWrap = row.querySelector('.stage-podium-wrapper');
                     const pedestalUnit = row.querySelector('.pedestal-3d-unit');
-                    const centerScrollY = stageCenterScrollYs.get(row) ?? 0;
-
-                    // Continuous clockwise drill rotation on scroll down, reverse on scroll up.
-                    // Lands smoothly at 0deg facing forward when centered in the viewport!
-                    const drillRotY = -((scrollYVal - centerScrollY) * podiumSpinRate);
 
                     if (isMobile) {
-                        const zDepth = Math.cos(Math.min(absDelta, 1.65) * 1.65) * 38;
+                        // Mobile: keep 3D spiral depth with gentler rotation & zero horizontal overflow
+                        const zDepth = Math.cos(Math.min(absDelta, 1.65) * 1.65) * 42;
                         const scale = 0.95 + Math.max(0, 1 - absDelta * 0.65) * 0.06;
                         const opacity = 0.72 + Math.max(0, 1 - absDelta * 0.55) * 0.28;
+                        const podRotY = Math.max(-10, Math.min(10, delta * 8));
                         const cardRotY = Math.max(-2.5, Math.min(2.5, -delta * 1.5));
 
                         row.style.opacity = opacity.toFixed(3);
                         row.style.zIndex = String(Math.round(100 - absDelta * 15));
 
                         if (cardWrap) {
-                            cardWrap.style.transform = `perspective(1100px) translate3d(0, 0, ${(zDepth * 0.65).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+                            cardWrap.style.transform = `translate3d(0, 0, ${(zDepth * 0.7).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
                         }
                         if (podiumWrap) {
                             podiumWrap.style.transform = `translate3d(0, 0, ${zDepth.toFixed(1)}px) scale(${scale.toFixed(3)})`;
                         }
                         if (pedestalUnit) {
-                            pedestalUnit.style.transform = `rotateY(${drillRotY.toFixed(2)}deg) rotateX(6deg)`;
+                            pedestalUnit.style.transform = `rotateY(${podRotY.toFixed(2)}deg) rotateX(6deg)`;
                         }
                     } else {
-                        const zDepth = Math.cos(Math.min(absDelta, 1.72) * 1.72) * 96;
-                        const scale = 0.91 + Math.max(0, 1 - absDelta * 0.62) * 0.13;
-                        const opacity = 0.62 + Math.max(0, 1 - absDelta * 0.52) * 0.38;
+                        // Desktop: Full 3D Spiral / Helix Depth Orbit
+                        const zDepth = Math.cos(Math.min(absDelta, 1.72) * 1.72) * 108;
+                        const scale = 0.90 + Math.max(0, 1 - absDelta * 0.62) * 0.14;
+                        const opacity = 0.58 + Math.max(0, 1 - absDelta * 0.52) * 0.42;
 
-                        // Keep text card readable and facing the viewer (<= ±5deg)
+                        // Keep card text crisp & facing forward (<= ±5deg)
                         const cardRotY = Math.max(-5, Math.min(5, -delta * 3.5));
-                        const cardShiftX = Math.sin(delta * 0.85) * 14;
+                        const cardShiftX = Math.sin(delta * 0.85) * 16;
 
-                        // Keep platform orbit & scale smooth while pedestal spins continuously around Y
-                        const podRotX = 8 + Math.min(absDelta, 1.5) * 3;
-                        const podShiftX = Math.sin(delta * 0.85) * -22;
+                        // Platform orbits dramatically around central spiral axis
+                        const podRotY = Math.max(-28, Math.min(28, delta * 20));
+                        const podRotX = 8 + Math.min(absDelta, 1.5) * 4;
+                        const podShiftX = Math.sin(delta * 0.85) * -28;
 
                         row.style.opacity = opacity.toFixed(3);
                         row.style.zIndex = String(Math.round(100 - absDelta * 15));
 
                         if (cardWrap) {
-                            cardWrap.style.transform = `perspective(1200px) translate3d(${cardShiftX.toFixed(1)}px, 0, ${(zDepth * 0.8).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+                            cardWrap.style.transform = `translate3d(${cardShiftX.toFixed(1)}px, 0, ${(zDepth * 0.85).toFixed(1)}px) rotateY(${cardRotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
                         }
                         if (podiumWrap) {
                             podiumWrap.style.transform = `translate3d(${podShiftX.toFixed(1)}px, 0, ${zDepth.toFixed(1)}px) scale(${scale.toFixed(3)})`;
                         }
                         if (pedestalUnit) {
-                            pedestalUnit.style.transform = `rotateY(${drillRotY.toFixed(2)}deg) rotateX(${podRotX.toFixed(2)}deg)`;
+                            pedestalUnit.style.transform = `rotateY(${podRotY.toFixed(2)}deg) rotateX(${podRotX.toFixed(2)}deg)`;
                         }
                     }
                 });
             }
 
-            // 4. Smooth Damping Loop (runs ONLY while catching up to scroll target; zero idle rotation)
-            const DAMPING = 0.12;
             function renderLoop() {
-                targetScrollY = window.scrollY || window.pageYOffset || 0;
-                const diff = targetScrollY - smoothedScrollY;
+                targetProgress = computeScrollProgress();
+                const diff = targetProgress - smoothedProgress;
 
-                if (Math.abs(diff) > 0.08) {
-                    smoothedScrollY += diff * DAMPING;
-                    apply3DSpiralFrame(smoothedScrollY);
+                if (Math.abs(diff) > 0.0005) {
+                    smoothedProgress += diff * 0.16;
+                    apply3DSpiralFrame(smoothedProgress);
                     rafId = requestAnimationFrame(renderLoop);
                 } else {
-                    smoothedScrollY = targetScrollY;
-                    apply3DSpiralFrame(smoothedScrollY);
-                    rafId = null; // Idle: stop animation loop cleanly
+                    smoothedProgress = targetProgress;
+                    apply3DSpiralFrame(smoothedProgress);
+                    rafId = null; // Stop loop cleanly when user stops scrolling
                 }
             }
 
-            function onScroll() {
+            function requestSpiralTick() {
                 if (!rafId) {
                     rafId = requestAnimationFrame(renderLoop);
                 }
             }
 
-            function onResizeOrLoad() {
-                measureLayoutMetrics();
-                onScroll();
-            }
-
-            // Register passive listeners once
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', onResizeOrLoad, { passive: true });
-            window.addEventListener('load', onResizeOrLoad, { passive: true });
+            // Passive scroll & resize listeners (zero scroll hijacking)
+            window.addEventListener('scroll', requestSpiralTick, { passive: true });
+            window.addEventListener('resize', requestSpiralTick, { passive: true });
 
             // HUD Stage Jump Buttons
             hudButtons.forEach(btn => {
@@ -4378,7 +4338,7 @@
                     const targetStage = this.getAttribute('data-jump-stage');
                     const targetRow = stageRows.find(r => r.getAttribute('data-stage') === targetStage);
                     if (targetRow) {
-                        const top = targetRow.getBoundingClientRect().top + (window.scrollY || 0) - (window.innerHeight * 0.25);
+                        const top = targetRow.getBoundingClientRect().top + window.scrollY - (window.innerHeight * 0.25);
                         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
                     }
                 });
@@ -4402,27 +4362,12 @@
                     if (btnDesc) btnDesc.classList.add('active');
                     if (btnAsc) btnAsc.classList.remove('active');
                 }
-                requestAnimationFrame(() => {
-                    measureLayoutMetrics();
-                    onScroll();
-                });
+                requestSpiralTick();
             };
 
-            // Clean up listeners & pending frames on page teardown
-            function cleanup() {
-                if (rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
-                }
-                window.removeEventListener('scroll', onScroll);
-                window.removeEventListener('resize', onResizeOrLoad);
-                window.removeEventListener('load', onResizeOrLoad);
-            }
-            window.addEventListener('pagehide', cleanup, { once: true });
-
-            // Initial measurement & render synced to current scroll position
-            measureLayoutMetrics();
-            apply3DSpiralFrame(smoothedScrollY);
+            // Initial paint aligned with current scroll position
+            smoothedProgress = computeScrollProgress();
+            apply3DSpiralFrame(smoothedProgress);
         })();
     </script>
     
