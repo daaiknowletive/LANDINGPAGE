@@ -9,6 +9,9 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copy all landing page folders, root index, and assets
 COPY . /usr/share/nginx/html/
 
+# Keep deployment/config files out of the web root
+RUN rm -f /usr/share/nginx/html/nginx.conf /usr/share/nginx/html/Dockerfile /usr/share/nginx/html/.dockerignore
+
 # Expose HTTP port 80
 EXPOSE 80
 
