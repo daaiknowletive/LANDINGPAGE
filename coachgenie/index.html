@@ -1197,82 +1197,6 @@
             50% { transform: scale(1.14) rotate(14deg); }
         }
 
-        /* 3D Genie Mascot Scroll-Triggered Peek & Smoke Trail near Card 4 */
-        .problem-genie-peek {
-            position: absolute;
-            right: -36px;
-            bottom: -92px;
-            width: 158px;
-            height: 215px;
-            z-index: 12;
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .problem-genie-float {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            will-change: transform;
-        }
-
-        .problem-genie-peek img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-            position: relative;
-            z-index: 3;
-            filter: drop-shadow(0 14px 24px rgba(11, 19, 43, 0.24)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.36));
-        }
-
-        .problem-genie-smoke-trail {
-            position: absolute;
-            right: 82px;
-            bottom: 34px;
-            width: 240px;
-            height: 92px;
-            z-index: 2;
-            pointer-events: none;
-            overflow: visible;
-        }
-
-        .problem-spark {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: sparkTwinkle 2.4s ease-in-out infinite alternate;
-        }
-
-        @media (max-width: 1023px) {
-            .problem-genie-peek {
-                right: -6px;
-                bottom: -74px;
-                width: 118px;
-                height: 160px;
-            }
-            .problem-genie-smoke-trail {
-                right: 62px;
-                bottom: 24px;
-                width: 175px;
-                height: 70px;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .problem-genie-peek {
-                right: -4px;
-                bottom: -62px;
-                width: 96px;
-                height: 132px;
-            }
-            .problem-genie-smoke-trail {
-                right: 52px;
-                bottom: 18px;
-                width: 135px;
-                height: 56px;
-            }
-        }
-
         .problem-h3 {
             font-size: 1.05rem;
             font-weight: 700;
@@ -2744,32 +2668,6 @@
                     <h3 class="problem-h3">Slow Roll Call &amp; Delayed Alerts</h3>
                     <p class="problem-p">Paper registers eat up 15 minutes of every morning class. Parents only find out about unauthorized student absences days later after it is already too late.</p>
                 </div>
-
-                <!-- 3D Coachgenie Mascot Peek & Magic Smoke Trail pointing toward Knowletive Solution -->
-                <div class="problem-genie-peek" id="problemGeniePeek" aria-hidden="true">
-                    <svg class="problem-genie-smoke-trail" id="problemGenieSmokeTrail" viewBox="0 0 240 92">
-                        <defs>
-                            <linearGradient id="probGoldSmoke" x1="100%" y1="50%" x2="0%" y2="50%">
-                                <stop offset="0%" stop-color="#FDE047" stop-opacity="0.92"/>
-                                <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.72"/>
-                                <stop offset="85%" stop-color="#FB923C" stop-opacity="0.28"/>
-                                <stop offset="100%" stop-color="#FDBA74" stop-opacity="0"/>
-                            </linearGradient>
-                            <filter id="probSmokeBlur" x="-20%" y="-40%" width="140%" height="180%">
-                                <feGaussianBlur stdDeviation="4"/>
-                            </filter>
-                        </defs>
-                        <path d="M 232,54 C 190,62 155,34 112,48 C 72,60 40,42 12,68" fill="none" stroke="url(#probGoldSmoke)" stroke-width="18" stroke-linecap="round" filter="url(#probSmokeBlur)" opacity="0.75"/>
-                        <path d="M 234,50 C 195,58 158,36 116,50 C 78,62 46,48 22,64" fill="none" stroke="url(#probGoldSmoke)" stroke-width="5" stroke-linecap="round"/>
-                        <path class="problem-spark" d="M 52,32 L 55,24 L 58,32 L 66,35 L 58,38 L 55,46 L 52,38 L 44,35 Z" fill="#FDE047"/>
-                        <path class="problem-spark" d="M 142,20 L 144,14 L 146,20 L 152,22 L 146,24 L 144,30 L 142,24 L 136,22 Z" fill="#FBBF24" style="animation-delay: 0.7s;"/>
-                        <circle class="problem-spark" cx="95" cy="64" r="3" fill="#FB923C" style="animation-delay: 1.1s;"/>
-                        <circle class="problem-spark" cx="188" cy="28" r="2.8" fill="#38BDF8" style="animation-delay: 0.4s;"/>
-                    </svg>
-                    <div class="problem-genie-float" id="problemGenieFloat">
-                        <img src="assets/coachgenie-mascot.png" alt="" width="474" height="645" decoding="async">
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -3723,66 +3621,26 @@
                 });
             });
 
-            // 5. Problem Section Interactive Staggered Reveal, 3D Tilt & Genie Peek
+            // 5. Problem Section Interactive Staggered Reveal & 3D Tilt
             const problemGrid = document.querySelector('#sec-problem .problem-grid');
             const problemCards = problemGrid ? Array.from(problemGrid.querySelectorAll('.problem-card')) : [];
-            const problemGeniePeek = document.getElementById('problemGeniePeek');
-            const problemGenieFloat = document.getElementById('problemGenieFloat');
-            const problemSmokeTrail = document.getElementById('problemGenieSmokeTrail');
 
             if (problemGrid && problemCards.length) {
                 gsap.set(problemCards, { opacity: 0, y: 45, scale: 0.96 });
-                if (problemGeniePeek) gsap.set(problemGeniePeek, { opacity: 0, x: 44, y: 20, scale: 0.84, rotation: 8 });
-                if (problemSmokeTrail) gsap.set(problemSmokeTrail, { opacity: 0, scaleX: 0.25, transformOrigin: 'right center' });
 
-                const problemTl = gsap.timeline({
+                gsap.to(problemCards, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.12,
+                    ease: 'power3.out',
                     scrollTrigger: {
                         trigger: '#sec-problem',
                         start: 'top 80%',
                         once: true
                     }
                 });
-
-                problemTl.to(problemCards, {
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 0.7,
-                    stagger: 0.12,
-                    ease: 'power3.out'
-                });
-
-                if (problemSmokeTrail) {
-                    problemTl.to(problemSmokeTrail, {
-                        opacity: 1,
-                        scaleX: 1,
-                        duration: 0.7,
-                        ease: 'power2.out'
-                    }, '-=0.18');
-                }
-
-                if (problemGeniePeek) {
-                    problemTl.to(problemGeniePeek, {
-                        opacity: 1,
-                        x: 0,
-                        y: 0,
-                        scale: 1,
-                        rotation: -4,
-                        duration: 0.85,
-                        ease: 'back.out(1.6)',
-                        onComplete: () => {
-                            if (problemGenieFloat) {
-                                gsap.to(problemGenieFloat, {
-                                    y: '+=8',
-                                    duration: 2.2,
-                                    yoyo: true,
-                                    repeat: -1,
-                                    ease: 'sine.inOut'
-                                });
-                            }
-                        }
-                    }, '-=0.52');
-                }
 
                 // 60fps 3D Tilt & Cursor Spotlight on Desktop (disabled on touch / <768px)
                 const canTilt = window.matchMedia && window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
