@@ -996,11 +996,25 @@
             text-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
         }
 
-        /* 2. PROBLEM SECTION */
+        /* 2. PROBLEM SECTION (INTERACTIVE 3D CARDS, BORDER-BEAM & GENIE PEEK) */
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        #sec-problem {
+            position: relative;
+            overflow-x: clip;
+            z-index: 2;
+        }
+
         .problem-grid {
+            position: relative;
             display: grid;
             grid-template-columns: 1fr;
             gap: 1.5rem;
+            perspective: 1200px;
         }
 
         @media (min-width: 640px) {
@@ -1016,30 +1030,247 @@
         }
 
         .problem-card {
+            position: relative;
             background: #FFFFFF;
             border: 1px solid #FED7AA;
-            border-top: 4px solid #EA580C;
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 6px 14px -3px rgba(11, 19, 43, 0.05);
+            transform-style: preserve-3d;
+            will-change: transform;
+            outline: none;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        .problem-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -6px rgba(234, 88, 12, 0.12);
+        .problem-card > * {
+            position: relative;
+            z-index: 3;
         }
 
+        /* Animated Glowing Gradient Border-Beam (@property --angle) */
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 16px;
+            padding: 2.5px;
+            background: conic-gradient(
+                from var(--angle),
+                transparent 0deg,
+                transparent 215deg,
+                rgba(249, 115, 22, 0.92) 275deg,
+                rgba(253, 224, 71, 0.98) 322deg,
+                rgba(251, 146, 60, 0.88) 348deg,
+                transparent 360deg
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 4;
+            transition: opacity 0.32s ease;
+        }
+
+        /* Cursor-following Warm Orange Spotlight Glow */
+        .problem-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: radial-gradient(
+                280px circle at var(--spot-x, 50%) var(--spot-y, 35%),
+                rgba(249, 115, 22, 0.12),
+                transparent 68%
+            );
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+            transition: opacity 0.25s ease;
+        }
+
+        .problem-card:hover,
+        .problem-card:focus-visible {
+            border-color: rgba(251, 146, 60, 0.55);
+            box-shadow: 0 22px 42px -12px rgba(249, 115, 22, 0.25), 0 8px 20px -6px rgba(11, 19, 43, 0.08);
+        }
+
+        .problem-card:hover::before,
+        .problem-card:focus-visible::before {
+            opacity: 1;
+            animation: problemBeamSpin 2.6s linear infinite;
+        }
+
+        .problem-card:hover::after,
+        .problem-card:focus-visible::after {
+            opacity: 1;
+        }
+
+        @keyframes problemBeamSpin {
+            0% { --angle: 0deg; }
+            100% { --angle: 360deg; }
+        }
+
+        /* Icon Badge + Expanding Orange Pulse Ring & Per-Card Micro-Interactions */
         .problem-icon-wrap {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: #FFF7ED;
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border: 1px solid rgba(251, 146, 60, 0.32);
             color: #EA580C;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 1.15rem;
+            transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .problem-icon-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 14px;
+            border: 2px solid rgba(249, 115, 22, 0.45);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .problem-card:hover .problem-icon-wrap,
+        .problem-card:focus-visible .problem-icon-wrap {
+            background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.24);
+        }
+
+        .problem-card:hover .problem-icon-wrap::after,
+        .problem-card:focus-visible .problem-icon-wrap::after {
+            animation: iconPulseRing 1.35s ease-out infinite;
+        }
+
+        @keyframes iconPulseRing {
+            0% { transform: scale(0.95); opacity: 0.78; }
+            100% { transform: scale(1.52); opacity: 0; }
+        }
+
+        .problem-card:nth-child(1):hover .problem-icon-wrap svg,
+        .problem-card:nth-child(1):focus-visible .problem-icon-wrap svg {
+            animation: cardAlertShake 0.65s ease-in-out infinite;
+        }
+
+        .problem-card:nth-child(2):hover .problem-icon-wrap svg,
+        .problem-card:nth-child(2):focus-visible .problem-icon-wrap svg {
+            animation: cardVerticalSlide 0.9s ease-in-out infinite;
+        }
+
+        .problem-card:nth-child(3):hover .problem-icon-wrap svg,
+        .problem-card:nth-child(3):focus-visible .problem-icon-wrap svg {
+            animation: cardBracketPulse 0.85s ease-in-out infinite;
+        }
+
+        .problem-card:nth-child(4):hover .problem-icon-wrap svg,
+        .problem-card:nth-child(4):focus-visible .problem-icon-wrap svg {
+            animation: cardRadarRipple 1.1s ease-in-out infinite;
+        }
+
+        @keyframes cardAlertShake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(-10deg); }
+            40% { transform: rotate(9deg); }
+            60% { transform: rotate(-6deg); }
+            80% { transform: rotate(5deg); }
+        }
+
+        @keyframes cardVerticalSlide {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes cardBracketPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+
+        @keyframes cardRadarRipple {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.14) rotate(14deg); }
+        }
+
+        /* 3D Genie Mascot Scroll-Triggered Peek & Smoke Trail near Card 4 */
+        .problem-genie-peek {
+            position: absolute;
+            right: -36px;
+            bottom: -92px;
+            width: 158px;
+            height: 215px;
+            z-index: 12;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .problem-genie-float {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .problem-genie-peek img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 3;
+            filter: drop-shadow(0 14px 24px rgba(11, 19, 43, 0.24)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.36));
+        }
+
+        .problem-genie-smoke-trail {
+            position: absolute;
+            right: 82px;
+            bottom: 34px;
+            width: 240px;
+            height: 92px;
+            z-index: 2;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .problem-spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparkTwinkle 2.4s ease-in-out infinite alternate;
+        }
+
+        @media (max-width: 1023px) {
+            .problem-genie-peek {
+                right: -6px;
+                bottom: -74px;
+                width: 118px;
+                height: 160px;
+            }
+            .problem-genie-smoke-trail {
+                right: 62px;
+                bottom: 24px;
+                width: 175px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .problem-genie-peek {
+                right: -4px;
+                bottom: -62px;
+                width: 96px;
+                height: 132px;
+            }
+            .problem-genie-smoke-trail {
+                right: 52px;
+                bottom: 18px;
+                width: 135px;
+                height: 56px;
+            }
         }
 
         .problem-h3 {
@@ -2482,7 +2713,7 @@
             </div>
 
             <div class="problem-grid">
-                <div class="problem-card">
+                <div class="problem-card" tabindex="0">
                     <div class="problem-icon-wrap">
                         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     </div>
@@ -2490,7 +2721,7 @@
                     <p class="problem-p">When teachers see who owes fees or record cash without itemized receipts, accounting discrepancies arise and students face unnecessary embarrassment in front of classmates.</p>
                 </div>
 
-                <div class="problem-card">
+                <div class="problem-card" tabindex="0">
                     <div class="problem-icon-wrap">
                         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                     </div>
@@ -2498,7 +2729,7 @@
                     <p class="problem-p">Walk-in parents and phone inquiries recorded in paper diaries get forgotten. Front desk staff fail to follow up, leaking high-value admissions to competing schools.</p>
                 </div>
 
-                <div class="problem-card">
+                <div class="problem-card" tabindex="0">
                     <div class="problem-icon-wrap">
                         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
                     </div>
@@ -2506,12 +2737,38 @@
                     <p class="problem-p">Unprotected spreadsheets and manual report cards allow unverified grade changes without audit trails, destroying parent trust during final evaluations.</p>
                 </div>
 
-                <div class="problem-card">
+                <div class="problem-card" tabindex="0">
                     <div class="problem-icon-wrap">
                         <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
                     </div>
                     <h3 class="problem-h3">Slow Roll Call &amp; Delayed Alerts</h3>
                     <p class="problem-p">Paper registers eat up 15 minutes of every morning class. Parents only find out about unauthorized student absences days later after it is already too late.</p>
+                </div>
+
+                <!-- 3D Coachgenie Mascot Peek & Magic Smoke Trail pointing toward Knowletive Solution -->
+                <div class="problem-genie-peek" id="problemGeniePeek" aria-hidden="true">
+                    <svg class="problem-genie-smoke-trail" id="problemGenieSmokeTrail" viewBox="0 0 240 92">
+                        <defs>
+                            <linearGradient id="probGoldSmoke" x1="100%" y1="50%" x2="0%" y2="50%">
+                                <stop offset="0%" stop-color="#FDE047" stop-opacity="0.92"/>
+                                <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.72"/>
+                                <stop offset="85%" stop-color="#FB923C" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#FDBA74" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="probSmokeBlur" x="-20%" y="-40%" width="140%" height="180%">
+                                <feGaussianBlur stdDeviation="4"/>
+                            </filter>
+                        </defs>
+                        <path d="M 232,54 C 190,62 155,34 112,48 C 72,60 40,42 12,68" fill="none" stroke="url(#probGoldSmoke)" stroke-width="18" stroke-linecap="round" filter="url(#probSmokeBlur)" opacity="0.75"/>
+                        <path d="M 234,50 C 195,58 158,36 116,50 C 78,62 46,48 22,64" fill="none" stroke="url(#probGoldSmoke)" stroke-width="5" stroke-linecap="round"/>
+                        <path class="problem-spark" d="M 52,32 L 55,24 L 58,32 L 66,35 L 58,38 L 55,46 L 52,38 L 44,35 Z" fill="#FDE047"/>
+                        <path class="problem-spark" d="M 142,20 L 144,14 L 146,20 L 152,22 L 146,24 L 144,30 L 142,24 L 136,22 Z" fill="#FBBF24" style="animation-delay: 0.7s;"/>
+                        <circle class="problem-spark" cx="95" cy="64" r="3" fill="#FB923C" style="animation-delay: 1.1s;"/>
+                        <circle class="problem-spark" cx="188" cy="28" r="2.8" fill="#38BDF8" style="animation-delay: 0.4s;"/>
+                    </svg>
+                    <div class="problem-genie-float" id="problemGenieFloat">
+                        <img src="assets/coachgenie-mascot.png" alt="" width="474" height="645" decoding="async">
+                    </div>
                 </div>
             </div>
         </div>
@@ -3466,9 +3723,106 @@
                 });
             });
 
-            // 5. Staggered Grid Card Reveals
+            // 5. Problem Section Interactive Staggered Reveal, 3D Tilt & Genie Peek
+            const problemGrid = document.querySelector('#sec-problem .problem-grid');
+            const problemCards = problemGrid ? Array.from(problemGrid.querySelectorAll('.problem-card')) : [];
+            const problemGeniePeek = document.getElementById('problemGeniePeek');
+            const problemGenieFloat = document.getElementById('problemGenieFloat');
+            const problemSmokeTrail = document.getElementById('problemGenieSmokeTrail');
+
+            if (problemGrid && problemCards.length) {
+                gsap.set(problemCards, { opacity: 0, y: 45, scale: 0.96 });
+                if (problemGeniePeek) gsap.set(problemGeniePeek, { opacity: 0, x: 44, y: 20, scale: 0.84, rotation: 8 });
+                if (problemSmokeTrail) gsap.set(problemSmokeTrail, { opacity: 0, scaleX: 0.25, transformOrigin: 'right center' });
+
+                const problemTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#sec-problem',
+                        start: 'top 80%',
+                        once: true
+                    }
+                });
+
+                problemTl.to(problemCards, {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.7,
+                    stagger: 0.12,
+                    ease: 'power3.out'
+                });
+
+                if (problemSmokeTrail) {
+                    problemTl.to(problemSmokeTrail, {
+                        opacity: 1,
+                        scaleX: 1,
+                        duration: 0.7,
+                        ease: 'power2.out'
+                    }, '-=0.18');
+                }
+
+                if (problemGeniePeek) {
+                    problemTl.to(problemGeniePeek, {
+                        opacity: 1,
+                        x: 0,
+                        y: 0,
+                        scale: 1,
+                        rotation: -4,
+                        duration: 0.85,
+                        ease: 'back.out(1.6)',
+                        onComplete: () => {
+                            if (problemGenieFloat) {
+                                gsap.to(problemGenieFloat, {
+                                    y: '+=8',
+                                    duration: 2.2,
+                                    yoyo: true,
+                                    repeat: -1,
+                                    ease: 'sine.inOut'
+                                });
+                            }
+                        }
+                    }, '-=0.52');
+                }
+
+                // 60fps 3D Tilt & Cursor Spotlight on Desktop (disabled on touch / <768px)
+                const canTilt = window.matchMedia && window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+                if (canTilt) {
+                    problemCards.forEach(card => {
+                        const qRotX = gsap.quickTo(card, 'rotationX', { duration: 0.26, ease: 'power2.out' });
+                        const qRotY = gsap.quickTo(card, 'rotationY', { duration: 0.26, ease: 'power2.out' });
+                        const qY = gsap.quickTo(card, 'y', { duration: 0.26, ease: 'power2.out' });
+
+                        card.addEventListener('mouseenter', () => {
+                            gsap.set(card, { transformPerspective: 1000 });
+                            qY(-8);
+                        });
+
+                        card.addEventListener('mousemove', e => {
+                            const rect = card.getBoundingClientRect();
+                            if (!rect.width || !rect.height) return;
+                            const nx = (e.clientX - rect.left) / rect.width;
+                            const ny = (e.clientY - rect.top) / rect.height;
+                            card.style.setProperty('--spot-x', (nx * 100).toFixed(1) + '%');
+                            card.style.setProperty('--spot-y', (ny * 100).toFixed(1) + '%');
+
+                            const rotY = Math.max(-5, Math.min(5, (nx - 0.5) * 10));
+                            const rotX = Math.max(-5, Math.min(5, -(ny - 0.5) * 10));
+                            qRotX(rotX);
+                            qRotY(rotY);
+                            qY(-8);
+                        });
+
+                        card.addEventListener('mouseleave', () => {
+                            qRotX(0);
+                            qRotY(0);
+                            qY(0);
+                        });
+                    });
+                }
+            }
+
+            // 5b. Staggered Grid Card Reveals (remaining grids)
             const cardGroups = [
-                { container: '.problem-grid', items: '.problem-card' },
                 { container: '.solution-grid', items: '.solution-card' },
                 { container: '.benefits-grid', items: '.benefit-card' },
                 { container: '.pillars-grid', items: '.pillar-card' },
