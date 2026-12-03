@@ -1885,8 +1885,10 @@
             font-weight: 900;
             letter-spacing: -0.02em;
             line-height: 1.05;
-            color: var(--tech-navy);
-            margin-bottom: 0.6rem;
+            color: #FFFFFF;
+            text-shadow: 0 2px 18px rgba(15, 23, 42, 0.55), 0 0 24px rgba(99, 102, 241, 0.28);
+            margin-top: 0.35rem;
+            margin-bottom: 0.7rem;
             display: inline-flex;
             align-items: baseline;
             position: relative;
@@ -1909,10 +1911,10 @@
         .gen-letters-text {
             position: relative;
             z-index: 4;
-            background: linear-gradient(135deg, #0B132B 0%, #4F46E5 50%, #F59E0B 100%);
+            background: linear-gradient(135deg, #38BDF8 0%, #818CF8 36%, #FDE047 72%, #F59E0B 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.32));
+            filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.52));
         }
 
         /* Golden-Amber + Royal-Blue/Orange Magical Swirl Portal behind "GEN" */
@@ -3423,10 +3425,10 @@
                 const mH = mascot.offsetHeight || 198;
                 const rect = genTarget.getBoundingClientRect();
 
-                // Anchor directly above/out of the "GEN" letters in the hero
+                // Anchor directly above/out of the "GEN" letters in the hero (fixed viewport coordinates)
                 const centerX = rect.left + rect.width * 0.5;
-                const originX = Math.max(12, Math.min(vw - mW - 12, centerX - mW * 0.42));
-                const originY = Math.max(68, rect.top - mH * 0.58 + (window.scrollY || 0));
+                const originX = Math.max(12, Math.min(vw - mW - 12, centerX - mW * 0.34));
+                const originY = Math.max(74, rect.top - mH * 0.56);
 
                 return { originX, originY, vw, vh, mW, mH };
             }
@@ -3434,7 +3436,7 @@
             const ctx = gsap.context(() => {
                 // Set initial scroll=0 origin directly over "GEN"
                 const initPos = getGenieOrigin();
-                const originYAtTop = Math.max(66, initPos.originY);
+                const originYAtTop = Math.max(74, initPos.originY);
                 gsap.set(mascot, { x: initPos.originX, y: originYAtTop, scale: 1, rotation: 0 });
                 gsap.set(revealInner, { scale: 0, opacity: 0, y: 40, clipPath: 'inset(100% 0% 0% 0%)' });
 
