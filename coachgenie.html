@@ -1433,14 +1433,108 @@
             border-radius: 16px;
             padding: 2.25rem;
             position: relative;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            transition: all 0.25s ease;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
         }
 
-        .pillar-card:hover {
-            border-color: var(--indigo-primary);
-            box-shadow: 0 15px 30px -10px rgba(99, 102, 241, 0.15);
-            transform: translateY(-4px);
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .pillar-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Module 01: Royal Sky Blue */
+        .pillar-card:nth-child(1) {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #F8FAFC 100%);
+            border-color: #BFDBFE;
+        }
+        .pillar-card:nth-child(1)::before {
+            background: radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.48), transparent 58%);
+        }
+        .pillar-card:nth-child(1):hover {
+            border-color: #93C5FD;
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.28);
+        }
+        .pillar-card:nth-child(1) .pillar-number {
+            background: #2563EB;
+            color: #FFFFFF;
+        }
+        .pillar-card:nth-child(1) .pillar-icon-box,
+        .pillar-card:nth-child(1) .pillar-feature-item svg {
+            color: #2563EB;
+        }
+
+        /* Module 02: Fresh Emerald / Mint */
+        .pillar-card:nth-child(2) {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 50%, #F8FAFC 100%);
+            border-color: #A7F3D0;
+        }
+        .pillar-card:nth-child(2)::before {
+            background: radial-gradient(circle at 88% 14%, rgba(5, 150, 105, 0.45), transparent 58%);
+        }
+        .pillar-card:nth-child(2):hover {
+            border-color: #6EE7B7;
+            box-shadow: 0 20px 35px -10px rgba(5, 150, 105, 0.28);
+        }
+        .pillar-card:nth-child(2) .pillar-number {
+            background: #059669;
+            color: #FFFFFF;
+        }
+        .pillar-card:nth-child(2) .pillar-icon-box,
+        .pillar-card:nth-child(2) .pillar-feature-item svg {
+            color: #059669;
+        }
+
+        /* Module 03: Warm Amber / Gold */
+        .pillar-card:nth-child(3) {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FFFDF9 100%);
+            border-color: #FDE68A;
+        }
+        .pillar-card:nth-child(3)::before {
+            background: radial-gradient(circle at 88% 14%, rgba(217, 119, 6, 0.45), transparent 58%);
+        }
+        .pillar-card:nth-child(3):hover {
+            border-color: #FCD34D;
+            box-shadow: 0 20px 35px -10px rgba(217, 119, 6, 0.28);
+        }
+        .pillar-card:nth-child(3) .pillar-number {
+            background: #D97706;
+            color: #FFFFFF;
+        }
+        .pillar-card:nth-child(3) .pillar-icon-box,
+        .pillar-card:nth-child(3) .pillar-feature-item svg {
+            color: #D97706;
+        }
+
+        /* Module 04: Soft Violet / Indigo AI */
+        .pillar-card:nth-child(4) {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 50%, #FAF8FF 100%);
+            border-color: #DDD6FE;
+        }
+        .pillar-card:nth-child(4)::before {
+            background: radial-gradient(circle at 88% 14%, rgba(124, 58, 237, 0.45), transparent 58%);
+        }
+        .pillar-card:nth-child(4):hover {
+            border-color: #C4B5FD;
+            box-shadow: 0 20px 35px -10px rgba(124, 58, 237, 0.28);
+        }
+        .pillar-card:nth-child(4) .pillar-number {
+            background: #7C3AED;
+            color: #FFFFFF;
+        }
+        .pillar-card:nth-child(4) .pillar-icon-box,
+        .pillar-card:nth-child(4) .pillar-feature-item svg {
+            color: #7C3AED;
         }
 
         .pillar-header-row {
@@ -1452,38 +1546,40 @@
 
         .pillar-number {
             font-family: var(--font-mono);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            color: var(--indigo-primary);
-            background: var(--indigo-light);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            letter-spacing: 0.05em;
+            padding: 0.3rem 0.72rem;
+            border-radius: 7px;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
         }
 
         .pillar-icon-box {
             width: 48px;
             height: 48px;
             border-radius: 12px;
-            background: #F8FAFC;
-            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--tech-navy);
+            will-change: transform;
         }
 
         .pillar-h3 {
             font-size: 1.3rem;
             font-weight: 800;
-            color: var(--text-heading);
+            color: #0F172A;
             margin-bottom: 0.75rem;
             line-height: 1.3;
         }
 
         .pillar-desc {
             font-size: 0.92rem;
-            color: var(--text-body);
+            color: #334155;
             line-height: 1.6;
             margin-bottom: 1.25rem;
         }
@@ -1494,8 +1590,8 @@
             flex-direction: column;
             gap: 0.55rem;
             font-size: 0.84rem;
-            color: var(--text-body);
-            border-top: 1px dashed var(--border-card);
+            color: #334155;
+            border-top: 1px dashed rgba(15, 23, 42, 0.12);
             padding-top: 1rem;
         }
 
@@ -1506,7 +1602,6 @@
         }
 
         .pillar-feature-item svg {
-            color: var(--emerald-accent);
             flex-shrink: 0;
         }
 
@@ -3968,11 +4063,51 @@
                 }
             }
 
-            // 5c. Staggered Grid Card Reveals (remaining grids)
+            // 5c. Module 01-04 Pillars Staggered Reveal & Hover Elevation + Icon Tilt
+            const pillarsGrid = document.querySelector('#pillars .pillars-grid');
+            const pillarCards = pillarsGrid ? Array.from(pillarsGrid.querySelectorAll('.pillar-card')) : [];
+
+            if (pillarsGrid && pillarCards.length) {
+                gsap.set(pillarCards, { opacity: 0, y: 35 });
+
+                gsap.to(pillarCards, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.65,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: pillarsGrid,
+                        start: 'top 82%',
+                        once: true
+                    }
+                });
+
+                const canPillarHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                if (canPillarHover) {
+                    pillarCards.forEach(card => {
+                        const iconBox = card.querySelector('.pillar-icon-box');
+                        card.addEventListener('mouseenter', () => {
+                            gsap.to(card, { y: -6, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+                            if (iconBox) {
+                                gsap.to(iconBox, { scale: 1.08, rotation: 4, duration: 0.28, ease: 'back.out(1.6)', overwrite: 'auto' });
+                            }
+                        });
+                        card.addEventListener('mouseleave', () => {
+                            gsap.to(card, { y: 0, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+                            if (iconBox) {
+                                gsap.to(iconBox, { scale: 1, rotation: 0, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+                            }
+                        });
+                    });
+                }
+            }
+
+            // 5d. Staggered Grid Card Reveals (remaining grids)
             const cardGroups = [
                 { container: '.solution-grid', items: '.solution-card' },
                 { container: '.benefits-grid', items: '.benefit-card' },
-                { container: '.pillars-grid', items: '.pillar-card' },
                 { container: '.proof-grid', items: '.proof-card' },
                 { container: '.pricing-grid', items: '.pricing-card' },
                 { container: '.faq-wrapper', items: '.faq-item' }
