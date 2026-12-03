@@ -299,7 +299,7 @@
             background: linear-gradient(135deg, #0A1428 0%, #0F172A 50%, #1E1B4B 100%);
             color: #FFFFFF;
             padding: 4rem 0 5rem 0;
-            overflow: hidden;
+            overflow-x: clip;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
@@ -486,250 +486,505 @@
             letter-spacing: 1px;
         }
 
-        /* HERO RIGHT VISUAL UI CARD (Tech Mentorship Mockup) */
+        /* HERO RIGHT VISUAL UI CARD (Futuristic Gamified Glassmorphic HUD) */
         .hero-mockup-wrapper {
             position: relative;
+            z-index: 5;
+        }
+
+        @media (min-width: 1120px) {
+            .hero-mockup-wrapper {
+                margin-right: 70px;
+            }
+        }
+
+        .hero-mockup-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -18px;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22) 0%, transparent 50%),
+                radial-gradient(circle at 82% 28%, rgba(249, 115, 22, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.18) 0%, transparent 52%);
+            filter: blur(22px);
+            z-index: -1;
+            pointer-events: none;
         }
 
         .hero-mockup-card {
-            background: #0B132B;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 30px rgba(99, 102, 241, 0.2);
-            overflow: hidden;
+            position: relative;
+            background: linear-gradient(155deg, rgba(17, 27, 50, 0.94) 0%, rgba(10, 16, 34, 0.97) 58%, rgba(15, 24, 48, 0.95) 100%);
+            backdrop-filter: blur(16px);
+            border-radius: 18px;
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            box-shadow:
+                0 28px 60px -12px rgba(0, 0, 0, 0.78),
+                0 0 36px rgba(56, 189, 248, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            overflow: visible;
+        }
+
+        .hero-mockup-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+            background-size: 22px 22px;
+            pointer-events: none;
+            z-index: 0;
         }
 
         .mockup-top-bar {
-            background: #070D1E;
-            padding: 0.75rem 1rem;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(19, 31, 58, 0.92) 0%, rgba(11, 18, 37, 0.92) 100%);
+            padding: 0.72rem 1rem;
+            border-radius: 18px 18px 0 0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 0.6rem;
+            border-bottom: 1px solid rgba(125, 211, 252, 0.16);
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: #94A3B8;
+            font-size: 0.66rem;
+            color: #7DD3FC;
+            letter-spacing: 0.04em;
+        }
+
+        .mockup-top-title {
+            text-align: center;
+            font-weight: 700;
+            color: #7DD3FC;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+            line-height: 1.25;
         }
 
         .mockup-dots {
             display: flex;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .mockup-dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
+            box-shadow: 0 0 6px currentColor;
         }
 
-        .dot-red { background: #EF4444; }
-        .dot-yellow { background: #F59E0B; }
-        .dot-green { background: #10B981; }
+        .dot-red { background: #EF4444; color: rgba(239, 68, 68, 0.6); }
+        .dot-yellow { background: #F59E0B; color: rgba(245, 158, 11, 0.6); }
+        .dot-green { background: #22C55E; color: rgba(34, 197, 94, 0.6); }
 
         .mockup-city-tag {
-            background: rgba(249, 115, 22, 0.2);
-            color: #FB923C;
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(154, 52, 18, 0.45));
+            border: 1px solid rgba(251, 146, 60, 0.58);
+            color: #FDBA74;
+            padding: 0.24rem 0.58rem;
+            border-radius: 8px;
             font-weight: 700;
-            font-size: 0.65rem;
+            font-size: 0.62rem;
+            white-space: nowrap;
+            box-shadow: 0 0 14px rgba(249, 115, 22, 0.24);
+            flex-shrink: 0;
         }
 
         .mockup-body {
-            padding: 1.25rem;
+            position: relative;
+            z-index: 2;
+            padding: 1.15rem;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         @media (min-width: 640px) {
             .mockup-body {
-                grid-template-columns: 1fr 1.2fr;
+                grid-template-columns: 0.92fr 1.22fr;
             }
         }
 
         .mockup-mentor-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 1rem;
+            position: relative;
+            background: linear-gradient(165deg, rgba(16, 28, 54, 0.86) 0%, rgba(10, 17, 36, 0.9) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 14px;
+            padding: 1.1rem 0.85rem 0.9rem;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
+            box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.06);
+            overflow: hidden;
         }
 
         .mentor-photo-wrap {
             position: relative;
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid #6366F1;
-            margin-bottom: 0.75rem;
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            width: 112px;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.65rem;
         }
 
-        .mentor-photo-wrap img {
+        .mentor-orbit-svg {
+            position: absolute;
+            inset: -14px;
+            width: 140px;
+            height: 140px;
+            pointer-events: none;
+            z-index: 1;
+            animation: hudOrbitSpin 18s linear infinite;
+        }
+
+        @keyframes hudOrbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .mentor-avatar-circle {
+            position: relative;
+            z-index: 2;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2.5px solid #38BDF8;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.65), 0 0 10px rgba(129, 140, 248, 0.45);
+        }
+
+        .mentor-avatar-circle img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
         .mentor-badge {
-            background: linear-gradient(135deg, #10B981, #059669);
+            background: linear-gradient(135deg, #10B981, #047857);
+            border: 1px solid rgba(110, 231, 183, 0.78);
             color: #FFFFFF;
-            font-size: 0.65rem;
+            font-size: 0.62rem;
             font-weight: 800;
-            padding: 0.2rem 0.5rem;
+            padding: 0.28rem 0.78rem;
             border-radius: 9999px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.55rem;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+            line-height: 1.25;
         }
 
         .mentor-name {
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-size: 1.02rem;
+            font-weight: 800;
             color: #FFFFFF;
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
         }
 
         .mentor-role {
-            font-size: 0.72rem;
+            font-size: 0.66rem;
             color: #94A3B8;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.4;
         }
 
         .mentor-desk-strip {
             width: 100%;
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 8px;
-            padding: 0.5rem;
-            font-size: 0.68rem;
-            color: #38BDF8;
+            background: rgba(6, 12, 26, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 9px;
+            padding: 0.48rem 0.55rem;
+            font-size: 0.65rem;
+            color: #93C5FD;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
+            gap: 0.42rem;
+            margin-top: auto;
+            box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.08);
         }
 
-        /* Right rubric UI */
+        /* Right HUD Operations Monitor + Genie Burst */
         .mockup-rubric-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
+            position: relative;
+            background: linear-gradient(165deg, rgba(16, 26, 52, 0.86) 0%, rgba(10, 15, 32, 0.92) 100%);
+            border: 1px solid rgba(129, 140, 248, 0.28);
+            border-radius: 14px;
             padding: 1rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            box-shadow: inset 0 0 24px rgba(99, 102, 241, 0.08);
+            overflow: visible;
+        }
+
+        .hud-genie-burst {
+            position: absolute;
+            top: -16px;
+            right: -122px;
+            width: 170px;
+            height: 232px;
+            z-index: 25;
+            pointer-events: none;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.42));
+            animation: hudGenieHover 3.2s ease-in-out infinite alternate;
+        }
+
+        .hud-genie-burst img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hud-genie-aura {
+            position: absolute;
+            bottom: 16px;
+            left: -26px;
+            width: 155px;
+            height: 115px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 60% 55%, rgba(251, 191, 36, 0.36) 0%, rgba(56, 189, 248, 0.26) 45%, transparent 75%);
+            filter: blur(12px);
+            z-index: 1;
+        }
+
+        @keyframes hudGenieHover {
+            0% { transform: translateY(0px) rotate(-1deg); }
+            100% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+
+        @media (max-width: 1200px) {
+            .hud-genie-burst {
+                right: -54px;
+                top: -10px;
+                width: 142px;
+                height: 194px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .hud-genie-burst {
+                right: -28px;
+                top: -22px;
+                width: 132px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .hud-genie-burst {
+                right: -6px;
+                top: -32px;
+                width: 105px;
+                height: 142px;
+            }
         }
 
         .rubric-header {
+            position: relative;
+            z-index: 3;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.85rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding-bottom: 0.5rem;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+            padding-bottom: 0.55rem;
+            padding-right: 10px;
         }
 
         .rubric-title {
             font-size: 0.72rem;
-            font-weight: 700;
-            color: #94A3B8;
+            font-weight: 800;
+            color: #CBD5E1;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+            line-height: 1.25;
         }
 
         .rubric-timer {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            background: rgba(99, 102, 241, 0.2);
-            color: #A5B4FC;
-            font-size: 0.68rem;
+            background: linear-gradient(135deg, rgba(109, 40, 217, 0.52), rgba(79, 70, 229, 0.42));
+            border: 1px solid rgba(167, 139, 250, 0.7);
+            color: #E9D5FF;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
             font-weight: 700;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
+            padding: 0.28rem 0.58rem;
+            border-radius: 9999px;
+            box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+            white-space: nowrap;
         }
 
         .rubric-bars {
+            position: relative;
+            z-index: 3;
             display: flex;
             flex-direction: column;
-            gap: 0.65rem;
-            margin-bottom: 1rem;
+            gap: 0.8rem;
+            margin-bottom: 0.95rem;
+            padding-right: 12px;
         }
 
         .rubric-item {
-            font-size: 0.7rem;
+            font-size: 0.69rem;
         }
 
         .rubric-label-val {
             display: flex;
             justify-content: space-between;
-            color: #CBD5E1;
-            margin-bottom: 0.25rem;
+            align-items: flex-start;
+            gap: 0.5rem;
+            color: #E2E8F0;
+            margin-bottom: 0.35rem;
             font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .rubric-metric-val {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-weight: 800;
+            text-align: right;
+            white-space: nowrap;
         }
 
         .rubric-track {
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            height: 8px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 9999px;
-            overflow: hidden;
+            overflow: visible;
+        }
+
+        .rubric-track::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(56, 189, 248, 0.16) 10px, rgba(56, 189, 248, 0.16) 11px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .rubric-fill-1,
+        .rubric-fill-2,
+        .rubric-fill-3 {
+            position: relative;
+            height: 100%;
+            border-radius: 9999px;
         }
 
         .rubric-fill-1 {
             width: 94%;
-            height: 100%;
-            background: linear-gradient(90deg, #6366F1, #38BDF8);
-            border-radius: 9999px;
+            background: linear-gradient(90deg, #6366F1 0%, #38BDF8 55%, #34D399 100%);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
         }
 
         .rubric-fill-2 {
-            width: 88%;
-            height: 100%;
-            background: linear-gradient(90deg, #06B6D4, #10B981);
-            border-radius: 9999px;
+            width: 72%;
+            background: linear-gradient(90deg, #06B6D4 0%, #34D399 58%, #FDE047 100%);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
         }
 
         .rubric-fill-3 {
-            width: 92%;
-            height: 100%;
-            background: linear-gradient(90deg, #F59E0B, #EF4444);
-            border-radius: 9999px;
+            width: 96%;
+            background: linear-gradient(90deg, #EF4444 0%, #F97316 70%, #FDBA74 100%);
+            box-shadow: 0 0 12px rgba(249, 115, 22, 0.55);
         }
 
+        .rubric-fill-1::after,
+        .rubric-fill-2::after,
+        .rubric-fill-3::after {
+            content: '';
+            position: absolute;
+            right: -2px;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 0 10px #FFFFFF, 0 0 16px currentColor;
+        }
+
+        .rubric-fill-1::after { color: #34D399; }
+        .rubric-fill-2::after { color: #FDE047; }
+        .rubric-fill-3::after { color: #FB923C; }
+
         .rubric-verdict {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 8px;
-            padding: 0.45rem 0.65rem;
+            position: relative;
+            z-index: 3;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.78));
+            border: 1px solid rgba(52, 211, 153, 0.52);
+            border-radius: 10px;
+            padding: 0.55rem 0.75rem;
             display: flex;
             align-items: center;
-            gap: 0.4rem;
-            font-size: 0.68rem;
-            color: #34D399;
+            gap: 0.5rem;
+            font-size: 0.69rem;
+            color: #6EE7B7;
             font-weight: 700;
+            box-shadow: inset 0 0 16px rgba(16, 185, 129, 0.14), 0 0 14px rgba(16, 185, 129, 0.14);
+            overflow: hidden;
+        }
+
+        .rubric-verdict::after {
+            content: '10110 01101';
+            position: absolute;
+            right: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.52rem;
+            color: rgba(52, 211, 153, 0.22);
+            letter-spacing: 1px;
+            pointer-events: none;
         }
 
         .mockup-timeline-bar {
-            background: #070D1E;
-            padding: 0.75rem 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(10, 17, 36, 0.9) 0%, rgba(7, 13, 28, 0.96) 100%);
+            padding: 0.72rem 0.95rem;
+            border-radius: 0 0 18px 18px;
+            border-top: 1px solid rgba(125, 211, 252, 0.14);
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.65rem;
+            gap: 0.3rem;
+            font-size: 0.58rem;
             color: #64748B;
             font-family: var(--font-mono);
+        }
+
+        @media (min-width: 640px) {
+            .mockup-timeline-bar {
+                flex-wrap: nowrap;
+                white-space: nowrap;
+            }
         }
 
         .timeline-step-active {
             color: #38BDF8;
             font-weight: 700;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+        }
+
+        .timeline-step-mid {
+            color: #34D399;
+            font-weight: 700;
+            text-shadow: 0 0 8px rgba(52, 211, 153, 0.35);
         }
 
         /* 2. PROBLEM SECTION */
@@ -1657,17 +1912,18 @@
             bottom: 85px;
             right: 20px;
             z-index: 99;
-            background: #25D366;
-            color: #FFFFFF;
+            background: linear-gradient(135deg, #22C55E, #10B981);
+            color: #052E16;
+            border: 1px solid rgba(134, 239, 172, 0.65);
             border-radius: 9999px;
             padding: 0.65rem 1.15rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             font-size: 0.82rem;
-            font-weight: 700;
+            font-weight: 800;
             text-decoration: none;
-            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 0 24px rgba(34, 197, 94, 0.52), 0 4px 18px rgba(0, 0, 0, 0.35);
             transition: all 0.25s ease;
         }
 
@@ -2150,7 +2406,7 @@
                     </div>
                 </div>
 
-                <!-- Right: High-Converting School Management UI Mockup -->
+                <!-- Right: High-Converting School Management Futuristic Glassmorphic HUD -->
                 <div class="hero-mockup-wrapper">
                     <div class="hero-mockup-card">
                         <!-- Top Terminal Window Bar -->
@@ -2160,42 +2416,64 @@
                                 <span class="mockup-dot dot-yellow"></span>
                                 <span class="mockup-dot dot-green"></span>
                             </div>
-                            <span>KNOWLETIVE CLOUD PLATFORM &bull; DAILY OPERATIONS DESK</span>
+                            <span class="mockup-top-title">KNOWLETIVE CLOUD PLATFORM &bull; DAILY OPERATIONS DESK</span>
                             <span class="mockup-city-tag">SESSION 2026&ndash;2027</span>
                         </div>
 
                         <!-- Mockup Body -->
                         <div class="mockup-body">
                             
-                            <!-- Institute Profile Preview -->
+                            <!-- Left Panel: Institute Command Hub -->
                             <div class="mockup-mentor-card">
                                 <div class="mentor-photo-wrap">
-                                    <img src="assets/counselor-session.jpg" alt="School Director &amp; Administrator Hub">
+                                    <svg class="mentor-orbit-svg" viewBox="0 0 140 140" aria-hidden="true">
+                                        <defs>
+                                            <linearGradient id="hudOrb1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+                                                <stop offset="50%" stop-color="#818CF8" stop-opacity="0.4"/>
+                                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.85"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+                                        <ellipse cx="70" cy="70" rx="64" ry="26" fill="none" stroke="url(#hudOrb1)" stroke-width="1.3" transform="rotate(-24 70 70)"/>
+                                        <ellipse cx="70" cy="70" rx="62" ry="24" fill="none" stroke="rgba(251,191,36,0.45)" stroke-width="1" stroke-dasharray="10 6" transform="rotate(28 70 70)"/>
+                                        <circle cx="14" cy="48" r="2.8" fill="#38BDF8"/>
+                                        <circle cx="124" cy="90" r="2.6" fill="#FDE047"/>
+                                        <circle cx="96" cy="22" r="2.2" fill="#34D399"/>
+                                    </svg>
+                                    <div class="mentor-avatar-circle">
+                                        <img src="assets/counselor-session.jpg" alt="School Director &amp; Administrator Hub">
+                                    </div>
                                 </div>
-                                <span class="mentor-badge">School Admin / Director</span>
+                                <span class="mentor-badge">SCHOOL ADMIN /<br>DIRECTOR</span>
                                 <h4 class="mentor-name">Institute Command Hub</h4>
-                                <p class="mentor-role">Active Session 2026&ndash;2027 &bull; CBSE / State</p>
+                                <p class="mentor-role"><span style="white-space: nowrap;">Active Session 2026&ndash;2027 &bull;</span><br>CBSE / State</p>
                                 <div class="mentor-desk-strip">
-                                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
                                     <span>Chrome &bull; Safari &bull; iOS &bull; Android Ready</span>
                                 </div>
                             </div>
 
-                            <!-- Operations Live Monitor Preview -->
+                            <!-- Central/Right Panel: Daily Operations Monitor + 3D Genie Burst -->
                             <div class="mockup-rubric-card">
+                                <div class="hud-genie-burst" aria-hidden="true">
+                                    <div class="hud-genie-aura"></div>
+                                    <img src="assets/coachgenie-mascot.png" alt="" width="474" height="645" decoding="async">
+                                </div>
+
                                 <div class="rubric-header">
-                                    <span class="rubric-title">Daily Operations Monitor</span>
+                                    <span class="rubric-title">DAILY<br>OPERATIONS<br>MONITOR</span>
                                     <div class="rubric-timer">
                                         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                        <span>30-SEC ROLL CALL</span>
+                                        <span>30-SEC<br>ROLL CALL</span>
                                     </div>
                                 </div>
 
                                 <div class="rubric-bars">
                                     <div class="rubric-item">
                                         <div class="rubric-label-val">
-                                            <span>Morning Attendance (Grade 1-12)</span>
-                                            <span style="color: #38BDF8;">98.4% Present</span>
+                                            <span>Morning Attendance<br>(Grade 1-12)</span>
+                                            <span class="rubric-metric-val" style="color: #67E8F9;">&bull; 98.4%<br>Present</span>
                                         </div>
                                         <div class="rubric-track">
                                             <div class="rubric-fill-1"></div>
@@ -2204,8 +2482,8 @@
 
                                     <div class="rubric-item">
                                         <div class="rubric-label-val">
-                                            <span>Fee Ledger (Partial / Full Receipts)</span>
-                                            <span style="color: #34D399;">₹15,000 Collected</span>
+                                            <span>Fee Ledger (Partial / Full<br>Receipts)</span>
+                                            <span class="rubric-metric-val" style="color: #FDE047;">&bull; &#8377;15,000<br>Collected</span>
                                         </div>
                                         <div class="rubric-track">
                                             <div class="rubric-fill-2"></div>
@@ -2214,8 +2492,8 @@
 
                                     <div class="rubric-item">
                                         <div class="rubric-label-val">
-                                            <span>Exam Gradebook (Audit Locked)</span>
-                                            <span style="color: #F87171;">Published 100%</span>
+                                            <span>Exam Gradebook (Audit<br>Locked)</span>
+                                            <span class="rubric-metric-val" style="color: #FB923C;">&#128274; &bull; Published<br>100%</span>
                                         </div>
                                         <div class="rubric-track">
                                             <div class="rubric-fill-3"></div>
@@ -2224,8 +2502,8 @@
                                 </div>
 
                                 <div class="rubric-verdict">
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                    <span>Zero Administrative Leaks &bull; Role-Protected</span>
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <span><span style="white-space: nowrap;">Zero Administrative Leaks &bull;</span><br>Role-Protected</span>
                                 </div>
                             </div>
 
@@ -2234,9 +2512,9 @@
                         <!-- Milestone Bottom Track -->
                         <div class="mockup-timeline-bar">
                             <span class="timeline-step-active">01. Profile Setup &rarr;</span>
-                            <span class="timeline-step-active">02. Class Architecture &rarr;</span>
+                            <span class="timeline-step-mid">02. Class Architecture &rarr;</span>
                             <span class="timeline-step-active">03. Staff Roles &rarr;</span>
-                            <span style="color: #10B981; font-weight: 700;">04. Go Live &#10003;</span>
+                            <span style="color: #22C55E; font-weight: 800; text-shadow: 0 0 8px rgba(34, 197, 94, 0.4);">04. Go Live &#10003;</span>
                         </div>
                     </div>
                 </div>
@@ -3179,12 +3457,12 @@
                     clearProps: 'transform,opacity'
                 }, 0.18)
                 .from('.rubric-fill-1, .rubric-fill-2, .rubric-fill-3', {
-                    scaleX: 0,
-                    duration: 0.9,
-                    stagger: 0.14,
+                    scaleX: 0.35,
+                    duration: 0.75,
+                    stagger: 0.12,
                     ease: 'power2.out',
                     clearProps: 'transform'
-                }, 0.45);
+                }, 0.18);
 
             // 3. Hero Scrubbed Ambient Glow & Mockup Parallax
             gsap.to('.hero-glow-1', {
