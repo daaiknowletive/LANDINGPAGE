@@ -9,7 +9,12 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <!-- GSAP + ScrollTrigger (GPU-Accelerated Scroll Animations) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
     <style>
         :root {
@@ -1789,9 +1794,93 @@
             border-radius: 6px;
             text-decoration: none;
         }
+
+        /* =====================================================================
+           GSAP + SCROLLTRIGGER SCROLL EXPERIENCE ENHANCEMENTS
+           ===================================================================== */
+        html, body {
+            overflow-x: hidden;
+        }
+
+        /* Top Scroll Progress Indicator */
+        .cg-scroll-progress-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3.5px;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.06);
+            pointer-events: none;
+        }
+
+        #cgScrollProgressBar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #6366F1 0%, #06B6D4 50%, #F97316 100%);
+            transform-origin: left center;
+            transform: scaleX(0);
+            will-change: transform;
+        }
+
+        /* 5-Step Roadmap Scrubbed Connector Line (Desktop) */
+        .roadmap-connector-track {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .roadmap-connector-track {
+                display: block;
+                position: absolute;
+                top: 52px;
+                left: 8%;
+                right: 8%;
+                height: 4px;
+                background: #E2E8F0;
+                border-radius: 9999px;
+                z-index: 0;
+                overflow: hidden;
+                pointer-events: none;
+            }
+
+            #roadmapTrackFill {
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, #6366F1 0%, #06B6D4 55%, #10B981 100%);
+                transform-origin: left center;
+                transform: scaleX(0);
+                will-change: transform;
+            }
+
+            #sec-how-it-works .journey-card {
+                z-index: 1;
+            }
+        }
+
+        .rubric-fill-1,
+        .rubric-fill-2,
+        .rubric-fill-3 {
+            transform-origin: left center;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            #cgScrollProgressBar {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="cg-scroll-progress-wrap" aria-hidden="true">
+        <div id="cgScrollProgressBar"></div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- 1. TOP HEADER & NAVIGATION                                            -->
@@ -2268,6 +2357,9 @@
             </div>
 
             <div class="journey-grid">
+                <div class="roadmap-connector-track" aria-hidden="true">
+                    <div id="roadmapTrackFill"></div>
+                </div>
                 
                 <div class="journey-card">
                     <div class="journey-badge">1</div>
@@ -2863,6 +2955,270 @@
                     }
                     window.open(`https://wa.me/919970600116?text=${waMessage}`, '_blank');
                 }, 500);
+            });
+        });
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- GSAP + SCROLLTRIGGER ANIMATION CONTROLLER                             -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Top Scroll Progress Bar (Scrubbed 0% -> 100%)
+            gsap.to('#cgScrollProgressBar', {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.15
+                }
+            });
+
+            // 2. Hero Entrance Timeline + Mockup Dashboard Bars
+            const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            heroTl
+                .from('.hero-tag, .hero-h1, .hero-p, .status-notice', {
+                    y: 24,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.08,
+                    clearProps: 'transform,opacity'
+                })
+                .from('.hero-badge-pill', {
+                    y: 16,
+                    opacity: 0,
+                    duration: 0.45,
+                    stagger: 0.06,
+                    clearProps: 'transform,opacity'
+                }, '-=0.35')
+                .from('.hero-actions, .hero-trust-strip', {
+                    y: 18,
+                    opacity: 0,
+                    duration: 0.5,
+                    stagger: 0.08,
+                    clearProps: 'transform,opacity'
+                }, '-=0.25')
+                .from('.hero-mockup-card', {
+                    y: 30,
+                    scale: 0.96,
+                    opacity: 0,
+                    duration: 0.75,
+                    clearProps: 'transform,opacity'
+                }, 0.18)
+                .from('.rubric-fill-1, .rubric-fill-2, .rubric-fill-3', {
+                    scaleX: 0,
+                    duration: 0.9,
+                    stagger: 0.14,
+                    ease: 'power2.out',
+                    clearProps: 'transform'
+                }, 0.45);
+
+            // 3. Hero Scrubbed Ambient Glow & Mockup Parallax
+            gsap.to('.hero-glow-1', {
+                y: 90,
+                x: -35,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#sec-hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            gsap.to('.hero-glow-2', {
+                y: -70,
+                x: 40,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '#sec-hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            if (window.innerWidth >= 1024) {
+                gsap.to('.hero-mockup-wrapper', {
+                    y: -36,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#sec-hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: 1.1
+                    }
+                });
+            }
+
+            // 4. Section Headers Reveal
+            gsap.utils.toArray('.section-header').forEach(header => {
+                gsap.from(header.children, {
+                    y: 22,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.09,
+                    ease: 'power2.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: header,
+                        start: 'top 86%',
+                        once: true
+                    }
+                });
+            });
+
+            // 5. Staggered Grid Card Reveals
+            const cardGroups = [
+                { container: '.problem-grid', items: '.problem-card' },
+                { container: '.solution-grid', items: '.solution-card' },
+                { container: '.benefits-grid', items: '.benefit-card' },
+                { container: '.pillars-grid', items: '.pillar-card' },
+                { container: '.why-grid', items: '.why-card' },
+                { container: '.proof-grid', items: '.proof-card' },
+                { container: '.pricing-grid', items: '.pricing-card' },
+                { container: '.faq-wrapper', items: '.faq-item' }
+            ];
+
+            cardGroups.forEach(group => {
+                const containerEl = document.querySelector(group.container);
+                const cards = containerEl ? containerEl.querySelectorAll(group.items) : [];
+                if (!containerEl || !cards.length) return;
+
+                gsap.from(cards, {
+                    y: 34,
+                    scale: 0.97,
+                    opacity: 0,
+                    duration: 0.65,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: containerEl,
+                        start: 'top 84%',
+                        once: true
+                    }
+                });
+            });
+
+            // 6. Scrubbed 5-Step Setup Roadmap (#sec-how-it-works)
+            const journeyGrid = document.querySelector('#sec-how-it-works .journey-grid');
+            const roadmapFill = document.getElementById('roadmapTrackFill');
+            const journeyCards = journeyGrid ? journeyGrid.querySelectorAll('.journey-card') : [];
+            const journeyBadges = journeyGrid ? journeyGrid.querySelectorAll('.journey-badge') : [];
+
+            if (roadmapFill && journeyGrid) {
+                gsap.to(roadmapFill, {
+                    scaleX: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#sec-how-it-works',
+                        start: 'top 65%',
+                        end: 'bottom 72%',
+                        scrub: 0.75
+                    }
+                });
+            }
+
+            if (journeyCards.length && journeyGrid) {
+                gsap.from(journeyCards, {
+                    y: 36,
+                    opacity: 0,
+                    duration: 0.6,
+                    stagger: 0.11,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: journeyGrid,
+                        start: 'top 84%',
+                        once: true
+                    }
+                });
+            }
+
+            if (journeyBadges.length && journeyGrid) {
+                gsap.from(journeyBadges, {
+                    scale: 0.5,
+                    rotation: -18,
+                    duration: 0.55,
+                    stagger: 0.11,
+                    ease: 'back.out(1.7)',
+                    clearProps: 'transform',
+                    scrollTrigger: {
+                        trigger: journeyGrid,
+                        start: 'top 84%',
+                        once: true
+                    }
+                });
+            }
+
+            // 7. Animated Measurable Impact Stat Counters (#sec-benefits)
+            const benefitStats = document.querySelectorAll('#sec-benefits .benefit-stat');
+            benefitStats.forEach(statEl => {
+                const rawText = statEl.textContent.trim();
+                if (rawText === '<30s') {
+                    const obj = { val: 0 };
+                    gsap.to(obj, {
+                        val: 30,
+                        duration: 1.2,
+                        ease: 'power2.out',
+                        scrollTrigger: { trigger: statEl, start: 'top 88%', once: true },
+                        onUpdate: () => { statEl.textContent = '<' + Math.round(obj.val) + 's'; }
+                    });
+                } else if (rawText === '100%') {
+                    const obj = { val: 0 };
+                    gsap.to(obj, {
+                        val: 100,
+                        duration: 1.3,
+                        ease: 'power2.out',
+                        scrollTrigger: { trigger: statEl, start: 'top 88%', once: true },
+                        onUpdate: () => { statEl.textContent = Math.round(obj.val) + '%'; }
+                    });
+                } else {
+                    gsap.from(statEl, {
+                        scale: 0.78,
+                        opacity: 0,
+                        duration: 0.6,
+                        ease: 'back.out(1.6)',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: { trigger: statEl, start: 'top 88%', once: true }
+                    });
+                }
+            });
+
+            // 8. Lead Form & Final CTA Reveals
+            gsap.from('.form-card-container', {
+                y: 36,
+                opacity: 0,
+                duration: 0.75,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: '#sec-lead-form',
+                    start: 'top 82%',
+                    once: true
+                }
+            });
+
+            gsap.from('.final-cta-inner > *', {
+                y: 24,
+                opacity: 0,
+                duration: 0.65,
+                stagger: 0.1,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: '#sec-final-cta',
+                    start: 'top 84%',
+                    once: true
+                }
             });
         });
     </script>
